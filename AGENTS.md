@@ -20,6 +20,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - 部署：先 `npm run build`，再 `npm run deploy`（hexo-deployer-git → Whatasiger.github.io main）；**不要只跑 `hexo generate` 就部署**（静态资源不会压缩）
 - 源码发布（Whatasiger/Whatasiger.XYZ main）与部署分开：`npm run source:preview` 离线列出待推内容；人工审核、手动提交且工作区干净后，经我授权才执行 `npm run source:publish -- --confirm --review <完整HEAD SHA>`（工具不 add / commit，遇敏感路径拒绝）
 - `npm run clean`
+- `npm run scores`（或双击 `tools/score-editor/评分编辑器.cmd`）：本机动画评分编辑器，自动打开浏览器、已在运行则只开页面（改分写回 `source/_data/动画评分表.md`）
 
 ## 主题
 - 唯一主题 Glint（`themes/glint`），原名 hingle（基于 Dreamer-Paul 的 Hingle），已更名为 `glint.css` / `glint.js` / 构造函数 `Glint`；对 Hingle 的署名（页尾、文件头、README、LICENSE、关于页）须保留
@@ -96,7 +97,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - Gizmo 叶片 `.gizmo-leaf`（`static/gizmo-leaf.js`，图形 `_partial/gizmo-leaf-svg.ejs`，与 Gizmo 页 `.gizmo-emblem`、一叶的叶子共用同一路径）：仅导航横排时显示，借 `window.waterRipple` 激发 / 采样水面，参数在 CFG
 - 首页沉浸：glint.js `setupHomeZen()` 挂 `html.home-zen`，sessionStorage `glint-home-zen`；样式「首页沉浸」
 - TO DO 抽屉（`_partial/todo-sidebar.ejs` + `static/todo-sidebar.js`）：只位移外层 `.todo-drawer`；条目按 `--i` 依次浮现（模板与脚本都要写）；封面 `data-src` 首次展开才加载；收起时 `inert`；设置关掉时不请求 Bangumi
-- 周榜：`/todo.json` 构建时生成，`.github/workflows/todo.yml` 每天北京时间 06:30 不重建、只替换线上 `/todo.json`（`tools/todo-refresh.js`；榜单没变不提交，抓取失败则运行失败、线上留旧榜；同样要 `DEPLOY_TOKEN`），抓取逻辑 `tools/todo-fetch.js` 与 `scripts/todo-sidebar.js` 共用；页面读到更新的 `fetchedAt` 才换上，本地 deploy 覆盖线上那份无妨
+- 周榜：`/todo.json`（周榜 + 历史榜，「关于我」也读）构建时生成，`.github/workflows/todo.yml` 每天北京时间 06:30 不重建、只替换线上 `/todo.json`（`tools/todo-refresh.js`；榜单没变不提交，抓取失败则运行失败、线上留旧榜；同样要 `DEPLOY_TOKEN`），抓取逻辑 `tools/todo-fetch.js` 与 `scripts/todo-sidebar.js` 共用；页面读到更新的 `fetchedAt` 才换上，本地 deploy 覆盖线上那份无妨
 
 ## 跨页过渡（View Transitions）
 - **`vtFlip`**（`_partial/vt-flip.ejs` → `static/vt-flip.js`，须在各页 pagereveal 脚本之前引入）：取消浏览器默认组动画，改为只动 transform 的动画（合成线程）。调用 `vtFlip(vt, { 名字: { old, new, radius, el, box } })`：
@@ -132,6 +133,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - **写作统计** `/stats/`（layout `stats`，「写作统计」）：构建时统计，CW 字数来自 `cw_stats()`
 - **Gizmo** `/gizmo/`（layout `gizmo`，篇目 `source/_data/gizmo.yml`，加东西只改数据）：独立小玩意放 `source/gizmo/<名字>/`，`skip_render` 原样输出；自包含、相对路径（返回写 `../`）。示范《一叶》`source/gizmo/yiye/`：`sim.js` 纯物理（无 DOM、确定性）、`game.js` 画面输入、进度 localStorage `whatasiger_gizmo_yiye`，首帧读博客主题色与 sessionStorage `theme`
 - **订阅源**：`scripts/feed-stylesheet.js` 给 `atom.xml` / `rss2.xml` / `carrier_wave/atom.xml` 插入 `/feed.xsl`（`source/feed.xsl`，XSLT 1.0）
+- **关于我**（`source/about-me/index.md`）：动画 / AVG 评分榜 / 音乐 / 阅读 / 写作五块是 `scripts/about-me.js` 的标签插件（`{% about_anime %}` 等）；正文里只留占位，套模板时（after_render:html）才生成卡片，**不要改回在标签里直接输出**（正文渲染有缓存，改数据后页面不更新），样式 glint.css「关于我」、脚本 `static/about-me.js`（page.ejs / post.ejs 见到占位才引入）。数据：Bangumi 看过 9 分以上 / 玩过打分的游戏 / 网易云历史榜与 TO DO 同一次抓取（todo-cache.json）；AVG 四维自评在 `source/_data/galgame.yml`、动画分数在 `source/_data/动画评分表.md` 的表格里（按百分制填，`anime-scores.yml` 的 `scale: 100`，榜上换算成十分制；`tools/score-table.js` 按表头认列；权重 / 排除也在 `anime-scores.yml`；Bangumi 新打分的作品跑 `node tools/anime-scores-sync.js` 追加到表尾，只追加不改已有行）；本机评分编辑器 `npm run scores`（`tools/score-editor/`，http://127.0.0.1:4100/，界面直接用 glint.css 的榜单类名，改动画榜结构须同步 `editor.js`）（动画榜在文章《动画评分榜》里（`hideIndex`，不上首页），`{% about_anime_rank %}`，入口只在「关于我」动画块底部，自动链过去）（按 Bangumi 条目号，作品列表自动取「玩过」里打了分的）；书目在 `source/_data/books.yml`，**新增书目须把豆瓣封面下载转 webp 放 `source/images/webp/books/<id>.webp`**（豆瓣防盗链）。网易云播放次数须配 `NETEASE_COOKIE`（本机 `.env` 或 CI secret），否则显示相对热度
 - **评论**：`static/comments.js`（defer，接近视口才加载 Twikoo，`vtSettled` 之后）
 - 站点图标在 `static/img/`，manifest `source/site.webmanifest`
 

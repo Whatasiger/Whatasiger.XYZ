@@ -2,10 +2,33 @@
   "bangumi": {
     "items": [
       {
+        "id": 146598,
+        "name": "十三机兵防卫圈",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/8a/54/146598_0sSje.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/8a/54/146598_0sSje.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-11-25T12:33:14+08:00",
+        "url": "https://bgm.tv/subject/146598"
+      },
+      {
+        "id": 392026,
+        "name": "侠盗猎车手6",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/07/29/392026_WLlHi.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/07/29/392026_WLlHi.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-11-23T23:07:51+08:00",
+        "url": "https://bgm.tv/subject/392026"
+      },
+      {
         "id": 282433,
         "name": "别对映像研出手！",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/5f/18/282433_9wDx9.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/5f/18/282433_9wDx9.jpg",
         "epStatus": 0,
         "eps": 12,
         "updatedAt": "2026-11-09T23:25:40+08:00",
@@ -16,6 +39,7 @@
         "name": "彻夜之歌 第二季",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/15/5f/484623_6EWej.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/15/5f/484623_6EWej.jpg",
         "epStatus": 0,
         "eps": 12,
         "updatedAt": "2026-11-09T23:24:47+08:00",
@@ -26,6 +50,7 @@
         "name": "辉夜大小姐想让我告白～天才们的恋爱头脑战～",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/2a/f7/248175_2w4zT.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/2a/f7/248175_2w4zT.jpg",
         "epStatus": 0,
         "eps": 12,
         "updatedAt": "2026-11-09T23:14:09+08:00",
@@ -36,6 +61,7 @@
         "name": "GROTESQQQUE -怪异-",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/f4/fc/502499_oxoci.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/f4/fc/502499_oxoci.jpg",
         "epStatus": 1,
         "eps": 3,
         "updatedAt": "2026-10-31T17:52:08+08:00",
@@ -46,6 +72,7 @@
         "name": "最果てのイマ",
         "type": 4,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/3e/51/7978_hc6iN.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/3e/51/7978_hc6iN.jpg",
         "epStatus": 0,
         "eps": 0,
         "updatedAt": "2026-10-01T22:01:29+08:00",
@@ -56,6 +83,7 @@
         "name": "KIRA☆KIRA 煌煌舞台",
         "type": 4,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/c3/15/2723_RWt07.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/c3/15/2723_RWt07.jpg",
         "epStatus": 0,
         "eps": 0,
         "updatedAt": "2026-09-06T19:53:24+08:00",
@@ -66,6 +94,7 @@
         "name": "异国日记",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/fe/bf/493016_Qqmf5.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/fe/bf/493016_Qqmf5.jpg",
         "epStatus": 3,
         "eps": 13,
         "updatedAt": "2026-07-09T20:28:36+08:00",
@@ -76,6 +105,7 @@
         "name": "anemoi -アネモイ-",
         "type": 4,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/cc/5d/465493_e3A48.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/cc/5d/465493_e3A48.jpg",
         "epStatus": 0,
         "eps": 0,
         "updatedAt": "2026-06-20T17:54:27+08:00",
@@ -86,6 +116,7 @@
         "name": "我们仍未知道那天所看见的花的名字。",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/6c/e8/10440_8HP6O.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/6c/e8/10440_8HP6O.jpg",
         "epStatus": 0,
         "eps": 11,
         "updatedAt": "2026-06-08T20:21:51+08:00",
@@ -96,6 +127,7 @@
         "name": "主播女孩重度依赖",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/8d/c7/606263_cpB1P.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/8d/c7/606263_cpB1P.jpg",
         "epStatus": 4,
         "eps": 13,
         "updatedAt": "2026-04-26T13:07:14+08:00",
@@ -106,6 +138,7 @@
         "name": "淡岛百景",
         "type": 2,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/bd/33/493724_V6lXx.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/bd/33/493724_V6lXx.jpg",
         "epStatus": 0,
         "eps": 12,
         "updatedAt": "2026-04-03T12:14:42+08:00",
@@ -116,6 +149,7 @@
         "name": "夏日口袋 REFLECTION BLUE",
         "type": 4,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ab/76/295957_PsQ80.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ab/76/295957_PsQ80.jpg",
         "epStatus": 0,
         "eps": 0,
         "updatedAt": "2023-11-12T00:24:33+08:00",
@@ -126,87 +160,2155 @@
         "name": "Little Busters! EX",
         "type": 4,
         "cover": "https://lain.bgm.tv/r/200/pic/cover/l/b8/6e/845_u43XO.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/b8/6e/845_u43XO.jpg",
         "epStatus": 0,
         "eps": 0,
         "updatedAt": "2023-10-21T03:12:49+08:00",
         "url": "https://bgm.tv/subject/845"
       }
     ],
-    "fetchedAt": "2026-11-21T11:04:12.241Z"
+    "fetchedAt": "2026-12-03T07:02:49.292Z"
   },
   "netease": {
     "songs": [
       {
-        "id": 26405133,
-        "name": "Girl meets NUMBER GIRL",
-        "artists": "きのこ帝国",
-        "cover": "https://p2.music.126.net/4O2l1Fu4KzWbUFgM74rUXg==/109951163560123951.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=26405133"
+        "id": 2751619776,
+        "name": "余花にみとれて (feat. 宵崎奏&朝比奈まふゆ&東雲絵名&暁山瑞希&MEIKO)",
+        "artists": "25時、ナイトコードで。 / MEIKO",
+        "cover": "https://p1.music.126.net/QbL0p72EPmZJTo0Xd7NStQ==/109951172089695834.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2751619776",
+        "plays": 0,
+        "score": 100
       },
       {
         "id": 3403370101,
         "name": "Hearts Glow",
         "artists": "Hana Hope",
-        "cover": "https://p2.music.126.net/M48j0d0xH9UId5PHppUabw==/109951173526626603.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=3403370101"
+        "cover": "https://p1.music.126.net/M48j0d0xH9UId5PHppUabw==/109951173526626603.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3403370101",
+        "plays": 0,
+        "score": 45
       },
       {
-        "id": 3399354456,
-        "name": "さよならララ",
-        "artists": "いきものがかり",
-        "cover": "https://p2.music.126.net/03f62cL15udLnY-NxtW0aw==/109951173476435541.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=3399354456"
-      },
-      {
-        "id": 2722426126,
-        "name": "おとぎ",
-        "artists": "RAY",
-        "cover": "https://p2.music.126.net/Xe4VfKSkHYkIO1dQNXp-rQ==/109951171402189439.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2722426126"
-      },
-      {
-        "id": 438580725,
-        "name": "死がふたりをわかつまで",
+        "id": 26405133,
+        "name": "Girl meets NUMBER GIRL",
         "artists": "きのこ帝国",
-        "cover": "https://p2.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=438580725"
+        "cover": "https://p1.music.126.net/4O2l1Fu4KzWbUFgM74rUXg==/109951163560123951.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=26405133",
+        "plays": 0,
+        "score": 26
+      },
+      {
+        "id": 3355480215,
+        "name": "火葬",
+        "artists": "ヨルシカ",
+        "cover": "https://p1.music.126.net/julupzshXmt9a12XntgLSg==/109951172835515141.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3355480215",
+        "plays": 0,
+        "score": 23
+      },
+      {
+        "id": 2111993053,
+        "name": "妄想感傷代償連盟 (feat. 宵崎奏&東雲絵名&初音ミク)",
+        "artists": "25時、ナイトコードで。 / 初音ミク",
+        "cover": "https://p1.music.126.net/34bAWT5rC6Mp2EgE8kXdVA==/109951169212932094.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2111993053",
+        "plays": 0,
+        "score": 23
       },
       {
         "id": 438580723,
         "name": "雨上がり",
         "artists": "きのこ帝国",
-        "cover": "https://p2.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=438580723"
+        "cover": "https://p1.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=438580723",
+        "plays": 0,
+        "score": 19
+      },
+      {
+        "id": 2744488734,
+        "name": "天体",
+        "artists": "RAY",
+        "cover": "https://p1.music.126.net/LcsEn0Yz6g_7Go401fzPIA==/109951171991978996.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2744488734",
+        "plays": 0,
+        "score": 15
+      },
+      {
+        "id": 3363527827,
+        "name": "芽吹くとき",
+        "artists": "yonige",
+        "cover": "https://p1.music.126.net/mkcHO_3dQ9jgyoK6fpFCmw==/109951172946101598.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3363527827",
+        "plays": 0,
+        "score": 6
+      },
+      {
+        "id": 26089126,
+        "name": "未使用曲３",
+        "artists": "麻枝准",
+        "cover": "https://p1.music.126.net/mxPdiAzTIGcrGZzWD-buCw==/109951169976600620.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=26089126",
+        "plays": 0,
+        "score": 6
       },
       {
         "id": 2111740365,
         "name": "itsuka",
         "artists": "ひとひら",
-        "cover": "https://p2.music.126.net/19xlS-oxqi3yG7890PEehA==/109951173986849987.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2111740365"
-      },
-      {
-        "id": 438580724,
-        "name": "畦道で",
-        "artists": "きのこ帝国",
-        "cover": "https://p2.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=438580724"
-      },
-      {
-        "id": 26405131,
-        "name": "スクールフィクション",
-        "artists": "きのこ帝国",
-        "cover": "https://p2.music.126.net/4O2l1Fu4KzWbUFgM74rUXg==/109951163560123951.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=26405131"
-      },
-      {
-        "id": 2066755272,
-        "name": "飞松",
-        "artists": "陈粒",
-        "cover": "https://p2.music.126.net/cGIdZW4EEtPhd3rB775SaQ==/109951168857920159.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2066755272"
+        "cover": "https://p1.music.126.net/19xlS-oxqi3yG7890PEehA==/109951173986849987.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2111740365",
+        "plays": 0,
+        "score": 6
       }
     ],
-    "fetchedAt": "2026-11-21T11:04:12.275Z"
+    "fetchedAt": "2026-12-03T07:02:48.619Z"
+  },
+  "bangumiFav": {
+    "items": [
+      {
+        "id": 604826,
+        "name": "超辉夜姬！",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2026-02-16T22:42:36+08:00",
+        "url": "https://bgm.tv/subject/604826",
+        "rate": 10,
+        "year": "2026"
+      },
+      {
+        "id": 69484,
+        "name": "Little Busters! 〜Refrain〜",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/e8/98/69484_47lg4.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/e8/98/69484_47lg4.jpg",
+        "epStatus": 13,
+        "eps": 13,
+        "updatedAt": "2023-09-01T15:11:26+08:00",
+        "url": "https://bgm.tv/subject/69484",
+        "rate": 10,
+        "year": "2013"
+      },
+      {
+        "id": 876,
+        "name": "CLANNAD 〜AFTER STORY〜",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/67/d1/876_dCfrd.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/67/d1/876_dCfrd.jpg",
+        "epStatus": 24,
+        "eps": 24,
+        "updatedAt": "2023-08-28T19:17:38+08:00",
+        "url": "https://bgm.tv/subject/876",
+        "rate": 10,
+        "year": "2008"
+      },
+      {
+        "id": 294135,
+        "name": "剧场版 少女☆歌剧 Revue Starlight",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/1e/41/294135_OGgCz.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/1e/41/294135_OGgCz.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2026-05-21T23:08:58+08:00",
+        "url": "https://bgm.tv/subject/294135",
+        "rate": 9,
+        "year": "2021"
+      },
+      {
+        "id": 415779,
+        "name": "进击的巨人 最终季 完结篇 后篇",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/d3/dc/415779_6TeGp.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/d3/dc/415779_6TeGp.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2026-04-04T13:30:13+08:00",
+        "url": "https://bgm.tv/subject/415779",
+        "rate": 9,
+        "year": "2023"
+      },
+      {
+        "id": 263750,
+        "name": "进击的巨人 第三季 Part.2",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/c2/56/263750_56TBs.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/c2/56/263750_56TBs.jpg",
+        "epStatus": 10,
+        "eps": 10,
+        "updatedAt": "2026-03-30T01:15:08+08:00",
+        "url": "https://bgm.tv/subject/263750",
+        "rate": 9,
+        "year": "2019"
+      },
+      {
+        "id": 211567,
+        "name": "3月的狮子 第二季",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/5c/49/211567_pGm5Q.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/5c/49/211567_pGm5Q.jpg",
+        "epStatus": 22,
+        "eps": 22,
+        "updatedAt": "2026-02-03T17:23:32+08:00",
+        "url": "https://bgm.tv/subject/211567",
+        "rate": 9,
+        "year": "2017"
+      },
+      {
+        "id": 239270,
+        "name": "企鹅公路",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/29/d6/239270_7728d.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/29/d6/239270_7728d.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2025-08-20T16:44:36+08:00",
+        "url": "https://bgm.tv/subject/239270",
+        "rate": 9,
+        "year": "2018"
+      },
+      {
+        "id": 822,
+        "name": "FLCL",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/af/da/822_9y55j.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/af/da/822_9y55j.jpg",
+        "epStatus": 6,
+        "eps": 6,
+        "updatedAt": "2025-06-07T00:11:35+08:00",
+        "url": "https://bgm.tv/subject/822",
+        "rate": 9,
+        "year": "2000"
+      },
+      {
+        "id": 216371,
+        "name": "莉兹与青鸟",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/1d/35/216371_5926R.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/1d/35/216371_5926R.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2025-05-24T13:57:44+08:00",
+        "url": "https://bgm.tv/subject/216371",
+        "rate": 9,
+        "year": "2018"
+      },
+      {
+        "id": 27364,
+        "name": "冰菓",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+        "epStatus": 22,
+        "eps": 22,
+        "updatedAt": "2025-05-10T23:00:55+08:00",
+        "url": "https://bgm.tv/subject/27364",
+        "rate": 9,
+        "year": "2012"
+      },
+      {
+        "id": 839,
+        "name": "蓝色恐惧",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/8f/7d/839_0uIrU.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/8f/7d/839_0uIrU.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2025-05-03T13:57:21+08:00",
+        "url": "https://bgm.tv/subject/839",
+        "rate": 9,
+        "year": "1998"
+      },
+      {
+        "id": 10380,
+        "name": "命运石之门",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/a9/79/10380_YwP4R.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/a9/79/10380_YwP4R.jpg",
+        "epStatus": 25,
+        "eps": 25,
+        "updatedAt": "2024-10-06T17:11:33+08:00",
+        "url": "https://bgm.tv/subject/10380",
+        "rate": 9,
+        "year": "2011"
+      },
+      {
+        "id": 325285,
+        "name": "奇巧计程车",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/65/90/325285_4688X.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/65/90/325285_4688X.jpg",
+        "epStatus": 13,
+        "eps": 13,
+        "updatedAt": "2024-04-12T22:45:40+08:00",
+        "url": "https://bgm.tv/subject/325285",
+        "rate": 9,
+        "year": "2021"
+      },
+      {
+        "id": 51,
+        "name": "CLANNAD",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/28/38/51_6PN42.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/28/38/51_6PN42.jpg",
+        "epStatus": 23,
+        "eps": 23,
+        "updatedAt": "2024-03-09T17:10:13+08:00",
+        "url": "https://bgm.tv/subject/51",
+        "rate": 9,
+        "year": "2007"
+      },
+      {
+        "id": 160209,
+        "name": "你的名字。",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/20/15/160209_2UzU8.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/20/15/160209_2UzU8.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2024-03-09T17:08:27+08:00",
+        "url": "https://bgm.tv/subject/160209",
+        "rate": 9,
+        "year": "2016"
+      },
+      {
+        "id": 3375,
+        "name": "凉宫春日的消失",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/9b/9b/3375_33BCV.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/9b/9b/3375_33BCV.jpg",
+        "epStatus": 1,
+        "eps": 1,
+        "updatedAt": "2024-03-09T04:02:32+08:00",
+        "url": "https://bgm.tv/subject/3375",
+        "rate": 9,
+        "year": "2010"
+      }
+    ],
+    "total": 226,
+    "fetchedAt": "2026-12-03T07:02:53.740Z"
+  },
+  "neteaseAll": {
+    "songs": [
+      {
+        "id": 1311346098,
+        "name": "夏の果て",
+        "artists": "*Luna",
+        "cover": "https://p2.music.126.net/_fF690JnOD5QoB5bGKBHcg==/109951164880680368.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=1311346098",
+        "plays": 0,
+        "score": 100
+      },
+      {
+        "id": 1997152503,
+        "name": "夏気球",
+        "artists": "麻枝准 / やなぎなぎ",
+        "cover": "https://p2.music.126.net/Ou3mKy2eeUUWngLJvdTDWg==/109951169954567646.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=1997152503",
+        "plays": 0,
+        "score": 58
+      },
+      {
+        "id": 1806095503,
+        "name": "宝物になった日",
+        "artists": "麻枝准 / やなぎなぎ",
+        "cover": "https://p2.music.126.net/XDeAqFmw5FzfRNoW9wQCEg==/109951170144079713.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=1806095503",
+        "plays": 0,
+        "score": 55
+      },
+      {
+        "id": 2055795492,
+        "name": "恋心-Rest in Peace-",
+        "artists": "rionos",
+        "cover": "https://p2.music.126.net/ClgPevJUAsptFV694xS6LQ==/109951172743360622.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2055795492",
+        "plays": 0,
+        "score": 52
+      },
+      {
+        "id": 1311345874,
+        "name": "ポケットをふくらませて",
+        "artists": "rionos / VISUAL ARTS / Key",
+        "cover": "https://p2.music.126.net/MVWKZCUCNQocuhMRBpL-Qw==/109951169976613728.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=1311345874",
+        "plays": 0,
+        "score": 49
+      },
+      {
+        "id": 4937357,
+        "name": "夜の向日葵",
+        "artists": "松本文紀",
+        "cover": "https://p2.music.126.net/3rtl6iK4Cue6mhE02ZNj2A==/109951166171557761.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=4937357",
+        "plays": 0,
+        "score": 47
+      },
+      {
+        "id": 26089099,
+        "name": "Song for friends",
+        "artists": "Rita / 麻枝准",
+        "cover": "https://p2.music.126.net/mxPdiAzTIGcrGZzWD-buCw==/109951169976600620.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=26089099",
+        "plays": 0,
+        "score": 37
+      },
+      {
+        "id": 2001636773,
+        "name": "After You Sleep",
+        "artists": "rionos",
+        "cover": "https://p2.music.126.net/9E2RYkB2T2HPj4z06JQfFg==/109951168090919152.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2001636773",
+        "plays": 0,
+        "score": 22
+      },
+      {
+        "id": 2131049017,
+        "name": "Bougainvillea",
+        "artists": "麻枝准 / やなぎなぎ",
+        "cover": "https://p1.music.126.net/ak7ancAf7m7RJkGGfxeFWg==/109951169954587957.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2131049017",
+        "plays": 0,
+        "score": 18
+      },
+      {
+        "id": 2135692870,
+        "name": "陽のさす向こうへ",
+        "artists": "She is Legend",
+        "cover": "https://p1.music.126.net/iCpzMatNqnemDC12kDVRkw==/109951169412429747.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2135692870",
+        "plays": 0,
+        "score": 17
+      }
+    ],
+    "fetchedAt": "2026-12-03T07:02:49.849Z"
+  },
+  "bangumiGames": {
+    "items": [
+      {
+        "id": 1126,
+        "name": "时空轮回",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ff/ee/1126_wtoHO.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ff/ee/1126_wtoHO.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-09-04T21:38:13+08:00",
+        "url": "https://bgm.tv/subject/1126",
+        "rate": 10,
+        "year": "2002",
+        "original": "Ever17 -the out of infinity-"
+      },
+      {
+        "id": 4022,
+        "name": "Rewrite",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/d5/ff/4022_yF2YV.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/d5/ff/4022_yF2YV.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-01-29T00:35:21+08:00",
+        "url": "https://bgm.tv/subject/4022",
+        "rate": 10,
+        "year": "2011",
+        "original": ""
+      },
+      {
+        "id": 259061,
+        "name": "美好的每一天 ～不连续的存在～全语音HD版",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/26/27/259061_i2Ou2.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/26/27/259061_i2Ou2.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-07-09T16:45:38+08:00",
+        "url": "https://bgm.tv/subject/259061",
+        "rate": 9,
+        "year": "2018",
+        "original": "素晴らしき日々 ～不連続存在～ フルボイスHD版"
+      },
+      {
+        "id": 200763,
+        "name": "夏日口袋",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/b2/72/200763_s2kSG.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/b2/72/200763_s2kSG.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2023-10-21T20:12:39+08:00",
+        "url": "https://bgm.tv/subject/200763",
+        "rate": 9,
+        "year": "2018",
+        "original": "Summer Pockets"
+      },
+      {
+        "id": 2720,
+        "name": "交错†频道",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/fa/2e/2720_d7mZj.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/fa/2e/2720_d7mZj.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-02-23T03:59:29+08:00",
+        "url": "https://bgm.tv/subject/2720",
+        "rate": 8,
+        "year": "2003",
+        "original": "CROSS†CHANNEL"
+      },
+      {
+        "id": 304421,
+        "name": "星空列车与白的旅行",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/13/3c/304421_HOeaY.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/13/3c/304421_HOeaY.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-10-03T21:22:06+08:00",
+        "url": "https://bgm.tv/subject/304421",
+        "rate": 8,
+        "year": "2020",
+        "original": "星空鉄道とシロの旅"
+      },
+      {
+        "id": 13,
+        "name": "CLANNAD",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/c5/1c/13_tQxwM.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/c5/1c/13_tQxwM.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-01-19T20:51:00+08:00",
+        "url": "https://bgm.tv/subject/13",
+        "rate": 8,
+        "year": "2004",
+        "original": ""
+      },
+      {
+        "id": 297264,
+        "name": "亚托莉 -我挚爱的时光-",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/46/f8/297264_Llz6w.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/46/f8/297264_Llz6w.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-10-02T23:01:50+08:00",
+        "url": "https://bgm.tv/subject/297264",
+        "rate": 7,
+        "year": "2020",
+        "original": "ATRI -My Dear Moments-"
+      },
+      {
+        "id": 228086,
+        "name": "心跳文学部！",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/57/92/228086_eRZ4H.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/57/92/228086_eRZ4H.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2024-03-03T00:02:39+08:00",
+        "url": "https://bgm.tv/subject/228086",
+        "rate": 7,
+        "year": "2017",
+        "original": "Doki Doki Literature Club!"
+      },
+      {
+        "id": 1167,
+        "name": "水仙",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/9d/a1/1167_Yymi1.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/9d/a1/1167_Yymi1.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2023-09-29T22:48:29+08:00",
+        "url": "https://bgm.tv/subject/1167",
+        "rate": 7,
+        "year": "2005",
+        "original": "narcissu"
+      },
+      {
+        "id": 448682,
+        "name": "饿殍：明末千里行",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ff/61/448682_r6d8H.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ff/61/448682_r6d8H.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2025-07-12T22:24:57+08:00",
+        "url": "https://bgm.tv/subject/448682",
+        "rate": 6,
+        "year": "2024",
+        "original": ""
+      },
+      {
+        "id": 851,
+        "name": "沙耶之歌",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/92/fb/851_2QUY6.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/92/fb/851_2QUY6.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2025-05-02T20:34:17+08:00",
+        "url": "https://bgm.tv/subject/851",
+        "rate": 5,
+        "year": "2003",
+        "original": "沙耶の唄"
+      },
+      {
+        "id": 1122,
+        "name": "MOON.",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/3b/71/1122_0Vd2d.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/3b/71/1122_0Vd2d.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2025-03-14T14:27:27+08:00",
+        "url": "https://bgm.tv/subject/1122",
+        "rate": 5,
+        "year": "1997",
+        "original": ""
+      },
+      {
+        "id": 5950,
+        "name": "青空的弦音 Demo",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/e1/48/5950_u66jM.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/e1/48/5950_u66jM.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2025-08-27T18:53:12+08:00",
+        "url": "https://bgm.tv/subject/5950",
+        "rate": 4,
+        "year": "2008",
+        "original": ""
+      },
+      {
+        "id": 293738,
+        "name": "拣爱",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/a2/ff/293738_3YJcC.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/a2/ff/293738_3YJcC.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2025-01-01T01:23:30+08:00",
+        "url": "https://bgm.tv/subject/293738",
+        "rate": 4,
+        "year": "2018",
+        "original": ""
+      }
+    ],
+    "fetchedAt": "2026-12-03T07:02:47.295Z"
+  },
+  "bangumiRated": {
+    "items": [
+      {
+        "id": 604826,
+        "name": "超辉夜姬！",
+        "rate": 10,
+        "updatedAt": "2026-02-16T22:42:36+08:00",
+        "url": "https://bgm.tv/subject/604826"
+      },
+      {
+        "id": 69484,
+        "name": "Little Busters! 〜Refrain〜",
+        "rate": 10,
+        "updatedAt": "2023-09-01T15:11:26+08:00",
+        "url": "https://bgm.tv/subject/69484"
+      },
+      {
+        "id": 876,
+        "name": "CLANNAD 〜AFTER STORY〜",
+        "rate": 10,
+        "updatedAt": "2023-08-28T19:17:38+08:00",
+        "url": "https://bgm.tv/subject/876"
+      },
+      {
+        "id": 294135,
+        "name": "剧场版 少女☆歌剧 Revue Starlight",
+        "rate": 9,
+        "updatedAt": "2026-05-21T23:08:58+08:00",
+        "url": "https://bgm.tv/subject/294135"
+      },
+      {
+        "id": 415779,
+        "name": "进击的巨人 最终季 完结篇 后篇",
+        "rate": 9,
+        "updatedAt": "2026-04-04T13:30:13+08:00",
+        "url": "https://bgm.tv/subject/415779"
+      },
+      {
+        "id": 263750,
+        "name": "进击的巨人 第三季 Part.2",
+        "rate": 9,
+        "updatedAt": "2026-03-30T01:15:08+08:00",
+        "url": "https://bgm.tv/subject/263750"
+      },
+      {
+        "id": 211567,
+        "name": "3月的狮子 第二季",
+        "rate": 9,
+        "updatedAt": "2026-02-03T17:23:32+08:00",
+        "url": "https://bgm.tv/subject/211567"
+      },
+      {
+        "id": 239270,
+        "name": "企鹅公路",
+        "rate": 9,
+        "updatedAt": "2025-08-20T16:44:36+08:00",
+        "url": "https://bgm.tv/subject/239270"
+      },
+      {
+        "id": 822,
+        "name": "FLCL",
+        "rate": 9,
+        "updatedAt": "2025-06-07T00:11:35+08:00",
+        "url": "https://bgm.tv/subject/822"
+      },
+      {
+        "id": 216371,
+        "name": "莉兹与青鸟",
+        "rate": 9,
+        "updatedAt": "2025-05-24T13:57:44+08:00",
+        "url": "https://bgm.tv/subject/216371"
+      },
+      {
+        "id": 27364,
+        "name": "冰菓",
+        "rate": 9,
+        "updatedAt": "2025-05-10T23:00:55+08:00",
+        "url": "https://bgm.tv/subject/27364"
+      },
+      {
+        "id": 839,
+        "name": "蓝色恐惧",
+        "rate": 9,
+        "updatedAt": "2025-05-03T13:57:21+08:00",
+        "url": "https://bgm.tv/subject/839"
+      },
+      {
+        "id": 10380,
+        "name": "命运石之门",
+        "rate": 9,
+        "updatedAt": "2024-10-06T17:11:33+08:00",
+        "url": "https://bgm.tv/subject/10380"
+      },
+      {
+        "id": 325285,
+        "name": "奇巧计程车",
+        "rate": 9,
+        "updatedAt": "2024-04-12T22:45:40+08:00",
+        "url": "https://bgm.tv/subject/325285"
+      },
+      {
+        "id": 51,
+        "name": "CLANNAD",
+        "rate": 9,
+        "updatedAt": "2024-03-09T17:10:13+08:00",
+        "url": "https://bgm.tv/subject/51"
+      },
+      {
+        "id": 160209,
+        "name": "你的名字。",
+        "rate": 9,
+        "updatedAt": "2024-03-09T17:08:27+08:00",
+        "url": "https://bgm.tv/subject/160209"
+      },
+      {
+        "id": 3375,
+        "name": "凉宫春日的消失",
+        "rate": 9,
+        "updatedAt": "2024-03-09T04:02:32+08:00",
+        "url": "https://bgm.tv/subject/3375"
+      },
+      {
+        "id": 495291,
+        "name": "再见菈菈",
+        "rate": 8,
+        "updatedAt": "2026-11-08T22:56:17+08:00",
+        "url": "https://bgm.tv/subject/495291"
+      },
+      {
+        "id": 358568,
+        "name": "记忆管理局",
+        "rate": 8,
+        "updatedAt": "2026-09-07T12:12:25+08:00",
+        "url": "https://bgm.tv/subject/358568"
+      },
+      {
+        "id": 794,
+        "name": "电脑线圈",
+        "rate": 8,
+        "updatedAt": "2026-08-15T02:22:40+08:00",
+        "url": "https://bgm.tv/subject/794"
+      },
+      {
+        "id": 1671,
+        "name": "化物语",
+        "rate": 8,
+        "updatedAt": "2026-07-27T15:51:55+08:00",
+        "url": "https://bgm.tv/subject/1671"
+      },
+      {
+        "id": 8474,
+        "name": "放浪男孩",
+        "rate": 8,
+        "updatedAt": "2026-05-10T15:49:35+08:00",
+        "url": "https://bgm.tv/subject/8474"
+      },
+      {
+        "id": 4019,
+        "name": "四叠半神话大系",
+        "rate": 8,
+        "updatedAt": "2026-05-05T18:40:01+08:00",
+        "url": "https://bgm.tv/subject/4019"
+      },
+      {
+        "id": 470660,
+        "name": "剧场版 链锯人 蕾塞篇",
+        "rate": 8,
+        "updatedAt": "2026-04-16T01:49:18+08:00",
+        "url": "https://bgm.tv/subject/470660"
+      },
+      {
+        "id": 331752,
+        "name": "进击的巨人 最终季 Part.2",
+        "rate": 8,
+        "updatedAt": "2026-04-03T21:40:18+08:00",
+        "url": "https://bgm.tv/subject/331752"
+      },
+      {
+        "id": 118335,
+        "name": "进击的巨人 第二季",
+        "rate": 8,
+        "updatedAt": "2026-03-20T13:39:59+08:00",
+        "url": "https://bgm.tv/subject/118335"
+      },
+      {
+        "id": 55770,
+        "name": "进击的巨人",
+        "rate": 8,
+        "updatedAt": "2026-03-19T00:23:39+08:00",
+        "url": "https://bgm.tv/subject/55770"
+      },
+      {
+        "id": 37785,
+        "name": "来自新世界",
+        "rate": 8,
+        "updatedAt": "2026-03-11T23:05:16+08:00",
+        "url": "https://bgm.tv/subject/37785"
+      },
+      {
+        "id": 231497,
+        "name": "路人女主的养成方法 Fine",
+        "rate": 8,
+        "updatedAt": "2026-03-06T00:08:27+08:00",
+        "url": "https://bgm.tv/subject/231497"
+      },
+      {
+        "id": 495562,
+        "name": "DDDD 恶魔的破坏",
+        "rate": 8,
+        "updatedAt": "2026-02-18T17:49:50+08:00",
+        "url": "https://bgm.tv/subject/495562"
+      },
+      {
+        "id": 11577,
+        "name": "偶像大师",
+        "rate": 8,
+        "updatedAt": "2026-02-04T23:20:17+08:00",
+        "url": "https://bgm.tv/subject/11577"
+      },
+      {
+        "id": 531159,
+        "name": "时光流逝，饭菜依旧美味",
+        "rate": 8,
+        "updatedAt": "2026-01-16T00:50:40+08:00",
+        "url": "https://bgm.tv/subject/531159"
+      },
+      {
+        "id": 207573,
+        "name": "月色真美",
+        "rate": 8,
+        "updatedAt": "2025-11-23T01:34:36+08:00",
+        "url": "https://bgm.tv/subject/207573"
+      },
+      {
+        "id": 364450,
+        "name": "莉可丽丝",
+        "rate": 8,
+        "updatedAt": "2025-10-04T00:54:29+08:00",
+        "url": "https://bgm.tv/subject/364450"
+      },
+      {
+        "id": 147068,
+        "name": "3月的狮子",
+        "rate": 8,
+        "updatedAt": "2025-09-27T18:28:55+08:00",
+        "url": "https://bgm.tv/subject/147068"
+      },
+      {
+        "id": 843,
+        "name": "妄想代理人",
+        "rate": 8,
+        "updatedAt": "2025-09-14T12:47:44+08:00",
+        "url": "https://bgm.tv/subject/843"
+      },
+      {
+        "id": 218707,
+        "name": "少女终末旅行",
+        "rate": 8,
+        "updatedAt": "2025-09-04T00:24:21+08:00",
+        "url": "https://bgm.tv/subject/218707"
+      },
+      {
+        "id": 404804,
+        "name": "天国大魔境",
+        "rate": 8,
+        "updatedAt": "2025-07-18T23:48:23+08:00",
+        "url": "https://bgm.tv/subject/404804"
+      },
+      {
+        "id": 513018,
+        "name": "小市民系列 第二季",
+        "rate": 8,
+        "updatedAt": "2025-07-16T15:15:10+08:00",
+        "url": "https://bgm.tv/subject/513018"
+      },
+      {
+        "id": 842,
+        "name": "东京教父",
+        "rate": 8,
+        "updatedAt": "2025-07-04T17:53:36+08:00",
+        "url": "https://bgm.tv/subject/842"
+      },
+      {
+        "id": 509986,
+        "name": "末日后酒店",
+        "rate": 8,
+        "updatedAt": "2025-06-25T13:08:17+08:00",
+        "url": "https://bgm.tv/subject/509986"
+      },
+      {
+        "id": 840,
+        "name": "千年女优",
+        "rate": 8,
+        "updatedAt": "2025-06-02T01:02:02+08:00",
+        "url": "https://bgm.tv/subject/840"
+      },
+      {
+        "id": 3302,
+        "name": "福音战士新剧场版：破",
+        "rate": 8,
+        "updatedAt": "2025-05-24T19:50:52+08:00",
+        "url": "https://bgm.tv/subject/3302"
+      },
+      {
+        "id": 152091,
+        "name": "吹响吧！上低音号 第二季",
+        "rate": 8,
+        "updatedAt": "2025-05-21T23:23:58+08:00",
+        "url": "https://bgm.tv/subject/152091"
+      },
+      {
+        "id": 265,
+        "name": "新世纪福音战士",
+        "rate": 8,
+        "updatedAt": "2025-05-18T11:27:26+08:00",
+        "url": "https://bgm.tv/subject/265"
+      },
+      {
+        "id": 93739,
+        "name": "乒乓",
+        "rate": 8,
+        "updatedAt": "2025-05-05T15:47:42+08:00",
+        "url": "https://bgm.tv/subject/93739"
+      },
+      {
+        "id": 1728,
+        "name": "浪客剑心 追忆篇",
+        "rate": 8,
+        "updatedAt": "2025-05-04T00:46:43+08:00",
+        "url": "https://bgm.tv/subject/1728"
+      },
+      {
+        "id": 115908,
+        "name": "吹响吧！上低音号",
+        "rate": 8,
+        "updatedAt": "2025-04-05T12:53:12+08:00",
+        "url": "https://bgm.tv/subject/115908"
+      },
+      {
+        "id": 218971,
+        "name": "朝花夕誓——于离别之朝束起约定之花",
+        "rate": 8,
+        "updatedAt": "2025-02-11T18:48:40+08:00",
+        "url": "https://bgm.tv/subject/218971"
+      },
+      {
+        "id": 26449,
+        "name": "人类衰退之后",
+        "rate": 8,
+        "updatedAt": "2025-02-06T00:00:44+08:00",
+        "url": "https://bgm.tv/subject/26449"
+      },
+      {
+        "id": 464376,
+        "name": "败犬女主太多了！",
+        "rate": 8,
+        "updatedAt": "2025-01-31T20:31:57+08:00",
+        "url": "https://bgm.tv/subject/464376"
+      },
+      {
+        "id": 841,
+        "name": "红辣椒",
+        "rate": 8,
+        "updatedAt": "2024-12-08T15:19:55+08:00",
+        "url": "https://bgm.tv/subject/841"
+      },
+      {
+        "id": 428735,
+        "name": "BanG Dream! It's MyGO!!!!!",
+        "rate": 8,
+        "updatedAt": "2024-11-30T23:29:49+08:00",
+        "url": "https://bgm.tv/subject/428735"
+      },
+      {
+        "id": 480441,
+        "name": "蓦然回首",
+        "rate": 8,
+        "updatedAt": "2024-10-27T12:53:39+08:00",
+        "url": "https://bgm.tv/subject/480441"
+      },
+      {
+        "id": 44693,
+        "name": "剧场版 魔法少女小圆 [新篇] 叛逆的物语",
+        "rate": 8,
+        "updatedAt": "2024-10-05T18:00:02+08:00",
+        "url": "https://bgm.tv/subject/44693"
+      },
+      {
+        "id": 332649,
+        "name": "漂流少年",
+        "rate": 8,
+        "updatedAt": "2024-07-19T02:15:32+08:00",
+        "url": "https://bgm.tv/subject/332649"
+      },
+      {
+        "id": 240038,
+        "name": "青春猪头少年不会梦到兔女郎学姐",
+        "rate": 8,
+        "updatedAt": "2024-07-08T01:47:48+08:00",
+        "url": "https://bgm.tv/subject/240038"
+      },
+      {
+        "id": 110467,
+        "name": "白箱",
+        "rate": 8,
+        "updatedAt": "2024-07-04T15:18:31+08:00",
+        "url": "https://bgm.tv/subject/110467"
+      },
+      {
+        "id": 9717,
+        "name": "魔法少女小圆",
+        "rate": 8,
+        "updatedAt": "2024-06-08T16:47:29+08:00",
+        "url": "https://bgm.tv/subject/9717"
+      },
+      {
+        "id": 909,
+        "name": "龙与虎",
+        "rate": 8,
+        "updatedAt": "2024-03-09T17:09:38+08:00",
+        "url": "https://bgm.tv/subject/909"
+      },
+      {
+        "id": 37873,
+        "name": "CLANNAD 另一个世界 智代篇",
+        "rate": 8,
+        "updatedAt": "2024-03-09T17:06:46+08:00",
+        "url": "https://bgm.tv/subject/37873"
+      },
+      {
+        "id": 1606,
+        "name": "凉宫春日的忧郁 2009",
+        "rate": 8,
+        "updatedAt": "2024-03-07T22:04:01+08:00",
+        "url": "https://bgm.tv/subject/1606"
+      },
+      {
+        "id": 485,
+        "name": "凉宫春日的忧郁",
+        "rate": 8,
+        "updatedAt": "2024-03-03T15:10:22+08:00",
+        "url": "https://bgm.tv/subject/485"
+      },
+      {
+        "id": 289,
+        "name": "寒蝉鸣泣之时",
+        "rate": 8,
+        "updatedAt": "2024-02-12T22:03:19+08:00",
+        "url": "https://bgm.tv/subject/289"
+      },
+      {
+        "id": 100444,
+        "name": "四月是你的谎言",
+        "rate": 8,
+        "updatedAt": "2023-09-23T12:37:06+08:00",
+        "url": "https://bgm.tv/subject/100444"
+      },
+      {
+        "id": 47889,
+        "name": "来自风平浪静的明天",
+        "rate": 8,
+        "updatedAt": "2023-09-09T15:36:35+08:00",
+        "url": "https://bgm.tv/subject/47889"
+      },
+      {
+        "id": 362577,
+        "name": "铃芽之旅",
+        "rate": 8,
+        "updatedAt": "2023-09-03T02:26:26+08:00",
+        "url": "https://bgm.tv/subject/362577"
+      },
+      {
+        "id": 218708,
+        "name": "比宇宙更远的地方",
+        "rate": 8,
+        "updatedAt": "2023-09-03T02:21:53+08:00",
+        "url": "https://bgm.tv/subject/218708"
+      },
+      {
+        "id": 41488,
+        "name": "樱花庄的宠物女孩",
+        "rate": 8,
+        "updatedAt": "2023-09-03T01:14:59+08:00",
+        "url": "https://bgm.tv/subject/41488"
+      },
+      {
+        "id": 274,
+        "name": "Kanon",
+        "rate": 8,
+        "updatedAt": "2023-09-03T01:09:23+08:00",
+        "url": "https://bgm.tv/subject/274"
+      },
+      {
+        "id": 234,
+        "name": "AIR",
+        "rate": 8,
+        "updatedAt": "2023-09-02T15:38:08+08:00",
+        "url": "https://bgm.tv/subject/234"
+      },
+      {
+        "id": 424227,
+        "name": "【我推的孩子】Mother and Children",
+        "rate": 8,
+        "updatedAt": "2023-08-29T16:58:57+08:00",
+        "url": "https://bgm.tv/subject/424227"
+      },
+      {
+        "id": 328609,
+        "name": "孤独摇滚！",
+        "rate": 8,
+        "updatedAt": "2023-08-28T16:26:01+08:00",
+        "url": "https://bgm.tv/subject/328609"
+      },
+      {
+        "id": 311,
+        "name": "千与千寻",
+        "rate": 8,
+        "updatedAt": "2023-08-13T21:39:02+08:00",
+        "url": "https://bgm.tv/subject/311"
+      },
+      {
+        "id": 273877,
+        "name": "彼方的阿斯特拉",
+        "rate": 7,
+        "updatedAt": "2026-08-19T20:49:05+08:00",
+        "url": "https://bgm.tv/subject/273877"
+      },
+      {
+        "id": 376739,
+        "name": "进击的巨人 最终季 完结篇 前篇",
+        "rate": 7,
+        "updatedAt": "2026-04-04T01:23:08+08:00",
+        "url": "https://bgm.tv/subject/376739"
+      },
+      {
+        "id": 217300,
+        "name": "进击的巨人 第三季",
+        "rate": 7,
+        "updatedAt": "2026-03-26T22:13:49+08:00",
+        "url": "https://bgm.tv/subject/217300"
+      },
+      {
+        "id": 28440,
+        "name": "狼的孩子雨和雪",
+        "rate": 7,
+        "updatedAt": "2026-03-16T22:35:36+08:00",
+        "url": "https://bgm.tv/subject/28440"
+      },
+      {
+        "id": 243916,
+        "name": "约定的梦幻岛",
+        "rate": 7,
+        "updatedAt": "2026-03-14T22:27:55+08:00",
+        "url": "https://bgm.tv/subject/243916"
+      },
+      {
+        "id": 294713,
+        "name": "隐瞒之事",
+        "rate": 7,
+        "updatedAt": "2026-03-01T02:19:21+08:00",
+        "url": "https://bgm.tv/subject/294713"
+      },
+      {
+        "id": 315574,
+        "name": "赛马娘 Pretty Derby 第二季",
+        "rate": 7,
+        "updatedAt": "2026-02-19T23:14:04+08:00",
+        "url": "https://bgm.tv/subject/315574"
+      },
+      {
+        "id": 294991,
+        "name": "顺其自然的日子",
+        "rate": 7,
+        "updatedAt": "2026-02-18T22:08:53+08:00",
+        "url": "https://bgm.tv/subject/294991"
+      },
+      {
+        "id": 223563,
+        "name": "酷爱电影的庞波小姐",
+        "rate": 7,
+        "updatedAt": "2026-02-07T14:59:02+08:00",
+        "url": "https://bgm.tv/subject/223563"
+      },
+      {
+        "id": 2582,
+        "name": "玲音",
+        "rate": 7,
+        "updatedAt": "2026-01-11T01:28:04+08:00",
+        "url": "https://bgm.tv/subject/2582"
+      },
+      {
+        "id": 582501,
+        "name": "藤本树17-26",
+        "rate": 7,
+        "updatedAt": "2025-11-23T15:37:13+08:00",
+        "url": "https://bgm.tv/subject/582501"
+      },
+      {
+        "id": 29883,
+        "name": "新・福音战士剧场版：终",
+        "rate": 7,
+        "updatedAt": "2025-11-01T22:49:24+08:00",
+        "url": "https://bgm.tv/subject/29883"
+      },
+      {
+        "id": 1905,
+        "name": "夏日大作战",
+        "rate": 7,
+        "updatedAt": "2025-10-02T14:07:09+08:00",
+        "url": "https://bgm.tv/subject/1905"
+      },
+      {
+        "id": 299202,
+        "name": "想哭的我戴上了猫的面具",
+        "rate": 7,
+        "updatedAt": "2025-08-30T18:47:18+08:00",
+        "url": "https://bgm.tv/subject/299202"
+      },
+      {
+        "id": 117777,
+        "name": "声之形",
+        "rate": 7,
+        "updatedAt": "2025-08-23T23:40:22+08:00",
+        "url": "https://bgm.tv/subject/117777"
+      },
+      {
+        "id": 356774,
+        "name": "彻夜之歌",
+        "rate": 7,
+        "updatedAt": "2025-08-10T16:49:32+08:00",
+        "url": "https://bgm.tv/subject/356774"
+      },
+      {
+        "id": 100040,
+        "name": "天体的秩序",
+        "rate": 7,
+        "updatedAt": "2025-08-04T02:51:20+08:00",
+        "url": "https://bgm.tv/subject/100040"
+      },
+      {
+        "id": 285776,
+        "name": "异度侵入",
+        "rate": 7,
+        "updatedAt": "2025-07-27T18:51:32+08:00",
+        "url": "https://bgm.tv/subject/285776"
+      },
+      {
+        "id": 129807,
+        "name": "命运石之门 0",
+        "rate": 7,
+        "updatedAt": "2025-07-24T23:37:41+08:00",
+        "url": "https://bgm.tv/subject/129807"
+      },
+      {
+        "id": 283643,
+        "name": "吹响吧！上低音号 第三季",
+        "rate": 7,
+        "updatedAt": "2025-05-30T21:47:15+08:00",
+        "url": "https://bgm.tv/subject/283643"
+      },
+      {
+        "id": 88438,
+        "name": "Little Busters! 番外篇",
+        "rate": 7,
+        "updatedAt": "2025-05-27T22:08:26+08:00",
+        "url": "https://bgm.tv/subject/88438"
+      },
+      {
+        "id": 386195,
+        "name": "特别篇 吹响吧！上低音号～合奏比赛～",
+        "rate": 7,
+        "updatedAt": "2025-05-25T21:31:31+08:00",
+        "url": "https://bgm.tv/subject/386195"
+      },
+      {
+        "id": 216372,
+        "name": "剧场版 吹响吧！上低音号～誓言的终章～",
+        "rate": 7,
+        "updatedAt": "2025-05-25T13:43:11+08:00",
+        "url": "https://bgm.tv/subject/216372"
+      },
+      {
+        "id": 772,
+        "name": "福音战士新剧场版：序",
+        "rate": 7,
+        "updatedAt": "2025-05-23T21:47:17+08:00",
+        "url": "https://bgm.tv/subject/772"
+      },
+      {
+        "id": 6049,
+        "name": "新世纪福音战士剧场版 Air/真心为你",
+        "rate": 7,
+        "updatedAt": "2025-05-18T11:45:45+08:00",
+        "url": "https://bgm.tv/subject/6049"
+      },
+      {
+        "id": 798,
+        "name": "sola",
+        "rate": 7,
+        "updatedAt": "2025-05-12T10:44:32+08:00",
+        "url": "https://bgm.tv/subject/798"
+      },
+      {
+        "id": 120925,
+        "name": "夏洛特",
+        "rate": 7,
+        "updatedAt": "2025-05-06T13:19:59+08:00",
+        "url": "https://bgm.tv/subject/120925"
+      },
+      {
+        "id": 400602,
+        "name": "葬送的芙莉莲",
+        "rate": 7,
+        "updatedAt": "2025-04-20T15:35:57+08:00",
+        "url": "https://bgm.tv/subject/400602"
+      },
+      {
+        "id": 29414,
+        "name": "颠倒的帕特玛",
+        "rate": 7,
+        "updatedAt": "2025-02-08T00:09:51+08:00",
+        "url": "https://bgm.tv/subject/29414"
+      },
+      {
+        "id": 397604,
+        "name": "亚托莉 -我挚爱的时光-",
+        "rate": 7,
+        "updatedAt": "2025-02-07T15:10:02+08:00",
+        "url": "https://bgm.tv/subject/397604"
+      },
+      {
+        "id": 474906,
+        "name": "小市民系列",
+        "rate": 7,
+        "updatedAt": "2025-01-30T20:27:58+08:00",
+        "url": "https://bgm.tv/subject/474906"
+      },
+      {
+        "id": 20851,
+        "name": "Another",
+        "rate": 7,
+        "updatedAt": "2025-01-26T23:01:37+08:00",
+        "url": "https://bgm.tv/subject/20851"
+      },
+      {
+        "id": 111762,
+        "name": "冰菓 应该持有之物",
+        "rate": 7,
+        "updatedAt": "2025-01-24T16:11:43+08:00",
+        "url": "https://bgm.tv/subject/111762"
+      },
+      {
+        "id": 23119,
+        "name": "命运石之门 负荷领域的既视感",
+        "rate": 7,
+        "updatedAt": "2024-10-05T17:08:38+08:00",
+        "url": "https://bgm.tv/subject/23119"
+      },
+      {
+        "id": 1898,
+        "name": "苍之茧",
+        "rate": 7,
+        "updatedAt": "2024-09-21T17:36:55+08:00",
+        "url": "https://bgm.tv/subject/1898"
+      },
+      {
+        "id": 799,
+        "name": "悠久之翼",
+        "rate": 7,
+        "updatedAt": "2024-09-08T00:54:06+08:00",
+        "url": "https://bgm.tv/subject/799"
+      },
+      {
+        "id": 260680,
+        "name": "青春猪头少年不会梦到怀梦美少女",
+        "rate": 7,
+        "updatedAt": "2024-08-17T22:51:54+08:00",
+        "url": "https://bgm.tv/subject/260680"
+      },
+      {
+        "id": 137722,
+        "name": "只有我不存在的城市",
+        "rate": 7,
+        "updatedAt": "2024-07-06T03:29:09+08:00",
+        "url": "https://bgm.tv/subject/137722"
+      },
+      {
+        "id": 404809,
+        "name": "末日列车去哪里？",
+        "rate": 7,
+        "updatedAt": "2024-06-25T21:49:49+08:00",
+        "url": "https://bgm.tv/subject/404809"
+      },
+      {
+        "id": 114685,
+        "name": "可塑性记忆",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:10:22+08:00",
+        "url": "https://bgm.tv/subject/114685"
+      },
+      {
+        "id": 1851,
+        "name": "天使的心跳！",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:10:04+08:00",
+        "url": "https://bgm.tv/subject/1851"
+      },
+      {
+        "id": 38040,
+        "name": "Little Busters!",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:10:02+08:00",
+        "url": "https://bgm.tv/subject/38040"
+      },
+      {
+        "id": 83737,
+        "name": "Little Busters! EX",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:09:53+08:00",
+        "url": "https://bgm.tv/subject/83737"
+      },
+      {
+        "id": 176518,
+        "name": "星之梦",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:09:41+08:00",
+        "url": "https://bgm.tv/subject/176518"
+      },
+      {
+        "id": 213816,
+        "name": "ReLIFE 完结篇",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:09:27+08:00",
+        "url": "https://bgm.tv/subject/213816"
+      },
+      {
+        "id": 88493,
+        "name": "一周的朋友。",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:09:17+08:00",
+        "url": "https://bgm.tv/subject/88493"
+      },
+      {
+        "id": 183878,
+        "name": "紫罗兰永恒花园",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:09:02+08:00",
+        "url": "https://bgm.tv/subject/183878"
+      },
+      {
+        "id": 927,
+        "name": "秒速5厘米",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:08:31+08:00",
+        "url": "https://bgm.tv/subject/927"
+      },
+      {
+        "id": 269235,
+        "name": "天气之子",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:08:25+08:00",
+        "url": "https://bgm.tv/subject/269235"
+      },
+      {
+        "id": 212278,
+        "name": "Just Because!",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:59+08:00",
+        "url": "https://bgm.tv/subject/212278"
+      },
+      {
+        "id": 329906,
+        "name": "间谍过家家",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:50+08:00",
+        "url": "https://bgm.tv/subject/329906"
+      },
+      {
+        "id": 242,
+        "name": "穿越时空的少女",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:39+08:00",
+        "url": "https://bgm.tv/subject/242"
+      },
+      {
+        "id": 328674,
+        "name": "夏日幽灵",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:32+08:00",
+        "url": "https://bgm.tv/subject/328674"
+      },
+      {
+        "id": 363880,
+        "name": "键等 第二季",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:22+08:00",
+        "url": "https://bgm.tv/subject/363880"
+      },
+      {
+        "id": 151101,
+        "name": "深海",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:17+08:00",
+        "url": "https://bgm.tv/subject/151101"
+      },
+      {
+        "id": 373267,
+        "name": "间谍过家家 第2部分",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:07:06+08:00",
+        "url": "https://bgm.tv/subject/373267"
+      },
+      {
+        "id": 37874,
+        "name": "CLANNAD ～AFTER STORY～另一个世界 杏篇",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:06:43+08:00",
+        "url": "https://bgm.tv/subject/37874"
+      },
+      {
+        "id": 2972,
+        "name": "名侦探柯南 贝克街的亡灵",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:06:18+08:00",
+        "url": "https://bgm.tv/subject/2972"
+      },
+      {
+        "id": 269090,
+        "name": "你好 世界",
+        "rate": 7,
+        "updatedAt": "2024-03-09T17:06:13+08:00",
+        "url": "https://bgm.tv/subject/269090"
+      },
+      {
+        "id": 119344,
+        "name": "心灵想要大声呼喊。",
+        "rate": 7,
+        "updatedAt": "2024-02-17T22:19:22+08:00",
+        "url": "https://bgm.tv/subject/119344"
+      },
+      {
+        "id": 46213,
+        "name": "剧场版 我们仍未知道那天所看见的花的名字。",
+        "rate": 7,
+        "updatedAt": "2024-02-17T21:31:25+08:00",
+        "url": "https://bgm.tv/subject/46213"
+      },
+      {
+        "id": 278557,
+        "name": "知晓天空之蓝的人啊",
+        "rate": 7,
+        "updatedAt": "2024-02-17T02:02:42+08:00",
+        "url": "https://bgm.tv/subject/278557"
+      },
+      {
+        "id": 288,
+        "name": "寒蝉鸣泣之时 解",
+        "rate": 7,
+        "updatedAt": "2024-02-14T16:25:29+08:00",
+        "url": "https://bgm.tv/subject/288"
+      },
+      {
+        "id": 126173,
+        "name": "ReLIFE",
+        "rate": 7,
+        "updatedAt": "2023-09-08T14:05:56+08:00",
+        "url": "https://bgm.tv/subject/126173"
+      },
+      {
+        "id": 164649,
+        "name": "她和她的猫 -Everything Flows-",
+        "rate": 7,
+        "updatedAt": "2023-09-03T00:52:42+08:00",
+        "url": "https://bgm.tv/subject/164649"
+      },
+      {
+        "id": 106693,
+        "name": "学园孤岛",
+        "rate": 7,
+        "updatedAt": "2023-08-26T22:23:35+08:00",
+        "url": "https://bgm.tv/subject/106693"
+      },
+      {
+        "id": 193378,
+        "name": "重启咲良田",
+        "rate": 6,
+        "updatedAt": "2026-07-23T13:31:55+08:00",
+        "url": "https://bgm.tv/subject/193378"
+      },
+      {
+        "id": 580872,
+        "name": "链锯人 总集篇",
+        "rate": 6,
+        "updatedAt": "2026-04-15T21:17:42+08:00",
+        "url": "https://bgm.tv/subject/580872"
+      },
+      {
+        "id": 285666,
+        "name": "进击的巨人 最终季",
+        "rate": 6,
+        "updatedAt": "2026-04-02T00:43:13+08:00",
+        "url": "https://bgm.tv/subject/285666"
+      },
+      {
+        "id": 513352,
+        "name": "处女朋克：发条女孩",
+        "rate": 6,
+        "updatedAt": "2026-03-28T22:47:54+08:00",
+        "url": "https://bgm.tv/subject/513352"
+      },
+      {
+        "id": 132734,
+        "name": "路人女主的养成方法 ♭",
+        "rate": 6,
+        "updatedAt": "2026-03-05T21:13:23+08:00",
+        "url": "https://bgm.tv/subject/132734"
+      },
+      {
+        "id": 100403,
+        "name": "路人女主的养成方法",
+        "rate": 6,
+        "updatedAt": "2026-03-04T00:24:00+08:00",
+        "url": "https://bgm.tv/subject/100403"
+      },
+      {
+        "id": 314638,
+        "name": "让我听见爱的歌声",
+        "rate": 6,
+        "updatedAt": "2026-02-23T21:47:56+08:00",
+        "url": "https://bgm.tv/subject/314638"
+      },
+      {
+        "id": 9350,
+        "name": "意外的幸运签",
+        "rate": 6,
+        "updatedAt": "2026-02-23T16:10:28+08:00",
+        "url": "https://bgm.tv/subject/9350"
+      },
+      {
+        "id": 309,
+        "name": "真实之泪",
+        "rate": 6,
+        "updatedAt": "2026-02-12T00:42:39+08:00",
+        "url": "https://bgm.tv/subject/309"
+      },
+      {
+        "id": 18624,
+        "name": "回转企鹅罐",
+        "rate": 6,
+        "updatedAt": "2026-02-07T01:54:08+08:00",
+        "url": "https://bgm.tv/subject/18624"
+      },
+      {
+        "id": 277727,
+        "name": "时光碎片",
+        "rate": 6,
+        "updatedAt": "2026-01-24T23:49:07+08:00",
+        "url": "https://bgm.tv/subject/277727"
+      },
+      {
+        "id": 496086,
+        "name": "光死去的夏天",
+        "rate": 6,
+        "updatedAt": "2025-11-19T18:43:34+08:00",
+        "url": "https://bgm.tv/subject/496086"
+      },
+      {
+        "id": 512190,
+        "name": "琉璃的宝石",
+        "rate": 6,
+        "updatedAt": "2025-10-31T11:25:11+08:00",
+        "url": "https://bgm.tv/subject/512190"
+      },
+      {
+        "id": 340167,
+        "name": "爱丽丝和特蕾丝的幻影工厂",
+        "rate": 6,
+        "updatedAt": "2025-10-03T20:39:00+08:00",
+        "url": "https://bgm.tv/subject/340167"
+      },
+      {
+        "id": 37154,
+        "name": "恋爱随意链接",
+        "rate": 6,
+        "updatedAt": "2025-09-10T01:18:45+08:00",
+        "url": "https://bgm.tv/subject/37154"
+      },
+      {
+        "id": 1936,
+        "name": "星之声",
+        "rate": 6,
+        "updatedAt": "2025-08-09T16:21:17+08:00",
+        "url": "https://bgm.tv/subject/1936"
+      },
+      {
+        "id": 22505,
+        "name": "福音战士新剧场版：Q",
+        "rate": 6,
+        "updatedAt": "2025-05-31T18:59:30+08:00",
+        "url": "https://bgm.tv/subject/22505"
+      },
+      {
+        "id": 304065,
+        "name": "工作细胞BLACK",
+        "rate": 6,
+        "updatedAt": "2025-05-24T20:03:50+08:00",
+        "url": "https://bgm.tv/subject/304065"
+      },
+      {
+        "id": 192247,
+        "name": "凸变英雄",
+        "rate": 6,
+        "updatedAt": "2025-03-02T01:42:47+08:00",
+        "url": "https://bgm.tv/subject/192247"
+      },
+      {
+        "id": 316607,
+        "name": "奇蛋物语",
+        "rate": 6,
+        "updatedAt": "2025-02-10T00:40:08+08:00",
+        "url": "https://bgm.tv/subject/316607"
+      },
+      {
+        "id": 231261,
+        "name": "哪吒之魔童降世",
+        "rate": 6,
+        "updatedAt": "2025-02-05T17:15:04+08:00",
+        "url": "https://bgm.tv/subject/231261"
+      },
+      {
+        "id": 24540,
+        "name": "Another 第0话",
+        "rate": 6,
+        "updatedAt": "2025-01-28T00:47:31+08:00",
+        "url": "https://bgm.tv/subject/24540"
+      },
+      {
+        "id": 490824,
+        "name": "哎咕岛消失的舔甜歌姬",
+        "rate": 6,
+        "updatedAt": "2025-01-12T08:54:23+08:00",
+        "url": "https://bgm.tv/subject/490824"
+      },
+      {
+        "id": 467461,
+        "name": "胆大党",
+        "rate": 6,
+        "updatedAt": "2025-01-10T16:06:46+08:00",
+        "url": "https://bgm.tv/subject/467461"
+      },
+      {
+        "id": 185943,
+        "name": "末日时在做什么？有没有空？可以来拯救吗？",
+        "rate": 6,
+        "updatedAt": "2024-11-02T23:45:13+08:00",
+        "url": "https://bgm.tv/subject/185943"
+      },
+      {
+        "id": 1029,
+        "name": "悠久之翼2",
+        "rate": 6,
+        "updatedAt": "2024-09-17T00:22:34+08:00",
+        "url": "https://bgm.tv/subject/1029"
+      },
+      {
+        "id": 126606,
+        "name": "第三飞行少女队",
+        "rate": 6,
+        "updatedAt": "2024-07-04T15:22:03+08:00",
+        "url": "https://bgm.tv/subject/126606"
+      },
+      {
+        "id": 431767,
+        "name": "少女乐队的呐喊",
+        "rate": 6,
+        "updatedAt": "2024-07-01T11:37:18+08:00",
+        "url": "https://bgm.tv/subject/431767"
+      },
+      {
+        "id": 120205,
+        "name": "Exodus!",
+        "rate": 6,
+        "updatedAt": "2024-05-04T23:06:57+08:00",
+        "url": "https://bgm.tv/subject/120205"
+      },
+      {
+        "id": 37870,
+        "name": "寒蝉鸣泣之时外传 猫杀篇",
+        "rate": 6,
+        "updatedAt": "2024-03-17T01:57:52+08:00",
+        "url": "https://bgm.tv/subject/37870"
+      },
+      {
+        "id": 12544,
+        "name": "萤火之森",
+        "rate": 6,
+        "updatedAt": "2024-03-09T17:08:44+08:00",
+        "url": "https://bgm.tv/subject/12544"
+      },
+      {
+        "id": 58949,
+        "name": "言叶之庭",
+        "rate": 6,
+        "updatedAt": "2024-03-09T17:08:21+08:00",
+        "url": "https://bgm.tv/subject/58949"
+      },
+      {
+        "id": 218167,
+        "name": "剧场版 库特wafter",
+        "rate": 6,
+        "updatedAt": "2024-03-09T17:06:39+08:00",
+        "url": "https://bgm.tv/subject/218167"
+      },
+      {
+        "id": 187276,
+        "name": "游戏人生 零",
+        "rate": 6,
+        "updatedAt": "2024-03-09T17:06:29+08:00",
+        "url": "https://bgm.tv/subject/187276"
+      },
+      {
+        "id": 361280,
+        "name": "泡泡",
+        "rate": 6,
+        "updatedAt": "2024-02-16T18:43:07+08:00",
+        "url": "https://bgm.tv/subject/361280"
+      },
+      {
+        "id": 193562,
+        "name": "Rewrite 第二季",
+        "rate": 6,
+        "updatedAt": "2024-01-29T21:26:39+08:00",
+        "url": "https://bgm.tv/subject/193562"
+      },
+      {
+        "id": 45842,
+        "name": "变态王子与不笑猫。",
+        "rate": 6,
+        "updatedAt": "2023-09-08T22:31:39+08:00",
+        "url": "https://bgm.tv/subject/45842"
+      },
+      {
+        "id": 333598,
+        "name": "键等",
+        "rate": 6,
+        "updatedAt": "2023-09-03T01:02:56+08:00",
+        "url": "https://bgm.tv/subject/333598"
+      },
+      {
+        "id": 6880,
+        "name": "夏娃的时间 剧场版",
+        "rate": 5,
+        "updatedAt": "2026-09-04T22:55:12+08:00",
+        "url": "https://bgm.tv/subject/6880"
+      },
+      {
+        "id": 350756,
+        "name": "漂流家园",
+        "rate": 5,
+        "updatedAt": "2026-06-09T13:34:21+08:00",
+        "url": "https://bgm.tv/subject/350756"
+      },
+      {
+        "id": 326895,
+        "name": "夏日重现",
+        "rate": 5,
+        "updatedAt": "2026-04-09T00:35:17+08:00",
+        "url": "https://bgm.tv/subject/326895"
+      },
+      {
+        "id": 515759,
+        "name": "葬送的芙莉莲 第二季",
+        "rate": 5,
+        "updatedAt": "2026-03-28T00:24:03+08:00",
+        "url": "https://bgm.tv/subject/515759"
+      },
+      {
+        "id": 29413,
+        "name": "CENCOROLL CONNECT",
+        "rate": 5,
+        "updatedAt": "2026-02-07T18:14:43+08:00",
+        "url": "https://bgm.tv/subject/29413"
+      },
+      {
+        "id": 362575,
+        "name": "通往夏天的隧道，再见的出口",
+        "rate": 5,
+        "updatedAt": "2025-10-08T02:50:39+08:00",
+        "url": "https://bgm.tv/subject/362575"
+      },
+      {
+        "id": 100450,
+        "name": "在盛夏等待 特别篇",
+        "rate": 5,
+        "updatedAt": "2025-08-14T22:44:17+08:00",
+        "url": "https://bgm.tv/subject/100450"
+      },
+      {
+        "id": 22657,
+        "name": "在盛夏等待",
+        "rate": 5,
+        "updatedAt": "2025-08-14T22:33:46+08:00",
+        "url": "https://bgm.tv/subject/22657"
+      },
+      {
+        "id": 200704,
+        "name": "烟花",
+        "rate": 5,
+        "updatedAt": "2025-08-10T00:01:11+08:00",
+        "url": "https://bgm.tv/subject/200704"
+      },
+      {
+        "id": 225021,
+        "name": "魔法少女网站",
+        "rate": 5,
+        "updatedAt": "2025-08-06T16:32:28+08:00",
+        "url": "https://bgm.tv/subject/225021"
+      },
+      {
+        "id": 527620,
+        "name": "章鱼哔的原罪",
+        "rate": 5,
+        "updatedAt": "2025-08-02T00:05:19+08:00",
+        "url": "https://bgm.tv/subject/527620"
+      },
+      {
+        "id": 528439,
+        "name": "双胞胎阳奈妃莉",
+        "rate": 5,
+        "updatedAt": "2025-06-23T23:30:51+08:00",
+        "url": "https://bgm.tv/subject/528439"
+      },
+      {
+        "id": 320224,
+        "name": "时光代理人",
+        "rate": 5,
+        "updatedAt": "2025-03-01T22:36:08+08:00",
+        "url": "https://bgm.tv/subject/320224"
+      },
+      {
+        "id": 383308,
+        "name": "哪吒之魔童闹海",
+        "rate": 5,
+        "updatedAt": "2025-02-05T17:15:28+08:00",
+        "url": "https://bgm.tv/subject/383308"
+      },
+      {
+        "id": 338653,
+        "name": "社畜小姐想被幽灵幼女治愈。",
+        "rate": 5,
+        "updatedAt": "2024-03-09T17:06:35+08:00",
+        "url": "https://bgm.tv/subject/338653"
+      },
+      {
+        "id": 147568,
+        "name": "Rewrite",
+        "rate": 5,
+        "updatedAt": "2024-01-27T03:19:53+08:00",
+        "url": "https://bgm.tv/subject/147568"
+      },
+      {
+        "id": 413741,
+        "name": "16bit的感动 ANOTHER LAYER",
+        "rate": 5,
+        "updatedAt": "2023-12-28T22:05:20+08:00",
+        "url": "https://bgm.tv/subject/413741"
+      },
+      {
+        "id": 221736,
+        "name": "我想吃掉你的胰脏",
+        "rate": 5,
+        "updatedAt": "2023-09-02T15:25:11+08:00",
+        "url": "https://bgm.tv/subject/221736"
+      },
+      {
+        "id": 306429,
+        "name": "成神之日",
+        "rate": 5,
+        "updatedAt": "2023-08-26T22:24:08+08:00",
+        "url": "https://bgm.tv/subject/306429"
+      },
+      {
+        "id": 228715,
+        "name": "你想活出怎样的人生",
+        "rate": 4,
+        "updatedAt": "2026-07-18T13:29:00+08:00",
+        "url": "https://bgm.tv/subject/228715"
+      },
+      {
+        "id": 214265,
+        "name": "少女☆歌剧 Revue Starlight",
+        "rate": 4,
+        "updatedAt": "2026-05-20T20:46:57+08:00",
+        "url": "https://bgm.tv/subject/214265"
+      },
+      {
+        "id": 378862,
+        "name": "别当欧尼酱了！",
+        "rate": 4,
+        "updatedAt": "2026-02-22T19:30:43+08:00",
+        "url": "https://bgm.tv/subject/378862"
+      },
+      {
+        "id": 273485,
+        "name": "言语如苏打般涌现",
+        "rate": 4,
+        "updatedAt": "2026-02-21T17:05:44+08:00",
+        "url": "https://bgm.tv/subject/273485"
+      },
+      {
+        "id": 215231,
+        "name": "未来的未来",
+        "rate": 4,
+        "updatedAt": "2026-01-18T17:02:00+08:00",
+        "url": "https://bgm.tv/subject/215231"
+      },
+      {
+        "id": 363957,
+        "name": "夏日口袋",
+        "rate": 4,
+        "updatedAt": "2025-09-29T23:24:36+08:00",
+        "url": "https://bgm.tv/subject/363957"
+      },
+      {
+        "id": 425909,
+        "name": "夜晚的水母不会游泳",
+        "rate": 4,
+        "updatedAt": "2024-06-23T10:07:27+08:00",
+        "url": "https://bgm.tv/subject/425909"
+      },
+      {
+        "id": 163046,
+        "name": "迷家",
+        "rate": 4,
+        "updatedAt": "2024-03-23T18:43:35+08:00",
+        "url": "https://bgm.tv/subject/163046"
+      },
+      {
+        "id": 3806,
+        "name": "快要坏掉的八音盒",
+        "rate": 4,
+        "updatedAt": "2024-03-09T17:08:46+08:00",
+        "url": "https://bgm.tv/subject/3806"
+      },
+      {
+        "id": 627556,
+        "name": "呼唤少女特别篇 想做的事到底是什么",
+        "rate": 3,
+        "updatedAt": "2026-02-17T21:56:31+08:00",
+        "url": "https://bgm.tv/subject/627556"
+      },
+      {
+        "id": 130609,
+        "name": "台风的诺尔达",
+        "rate": 3,
+        "updatedAt": "2026-02-07T12:00:57+08:00",
+        "url": "https://bgm.tv/subject/130609"
+      },
+      {
+        "id": 203526,
+        "name": "来自深渊",
+        "rate": 3,
+        "updatedAt": "2026-02-02T23:29:21+08:00",
+        "url": "https://bgm.tv/subject/203526"
+      },
+      {
+        "id": 210233,
+        "name": "薄暮",
+        "rate": 3,
+        "updatedAt": "2025-08-30T00:19:50+08:00",
+        "url": "https://bgm.tv/subject/210233"
+      },
+      {
+        "id": 218711,
+        "name": "DARLING in the FRANXX",
+        "rate": 3,
+        "updatedAt": "2025-07-14T22:36:16+08:00",
+        "url": "https://bgm.tv/subject/218711"
+      },
+      {
+        "id": 331935,
+        "name": "奇蛋物语 特别篇",
+        "rate": 3,
+        "updatedAt": "2025-02-10T19:08:29+08:00",
+        "url": "https://bgm.tv/subject/331935"
+      },
+      {
+        "id": 419613,
+        "name": "疯狂动物城2",
+        "rate": 2,
+        "updatedAt": "2025-11-30T13:56:56+08:00",
+        "url": "https://bgm.tv/subject/419613"
+      },
+      {
+        "id": 382,
+        "name": "萤火虫之墓",
+        "rate": 2,
+        "updatedAt": "2023-09-09T15:37:26+08:00",
+        "url": "https://bgm.tv/subject/382"
+      },
+      {
+        "id": 454684,
+        "name": "BanG Dream! Ave Mujica",
+        "rate": 1,
+        "updatedAt": "2025-03-29T08:29:50+08:00",
+        "url": "https://bgm.tv/subject/454684"
+      }
+    ],
+    "fetchedAt": "2026-12-03T07:02:53.740Z"
   }
 }

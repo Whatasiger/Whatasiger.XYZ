@@ -1,0 +1,72 @@
+# 「关于我」·阅读的「欣赏的书目」（scripts/about-me.js 的 {% about_books %}）
+# id：豆瓣图书条目号，链接到 https://book.douban.com/subject/<id>/；封面放在 source/images/webp/books/<id>.webp（豆瓣封面防盗链，须下载到本站）
+# rating：豆瓣评分（手动抄录，不实时更新）；favorite: true 标一枚「最爱」
+
+aesthetic:
+  label: 审美性阅读
+  books:
+    - id: 2136484
+      title: 如果在冬夜，一个旅人
+      author: '[意] 伊塔洛·卡尔维诺'
+      press: 译林出版社
+      year: 2007
+      rating: 8.7
+    - id: 30181685
+      title: 莫失莫忘
+      author: '[英] 石黑一雄'
+      press: 上海译文出版社
+      year: 2018
+      rating: 8.8
+      favorite: true
+    - id: 30142261
+      title: 长日将尽
+      author: '[英] 石黑一雄'
+      press: 上海译文出版社
+      year: 2018
+      rating: 8.9
+    - id: 34985248
+      title: 罗杰疑案
+      author: '[英] 阿加莎·克里斯蒂'
+      press: 新星出版社
+      year: 2020
+      rating: 9.3
+    - id: 10554308
+      title: 白夜行
+      author: '[日] 东野圭吾'
+      press: 南海出版公司
+      year: 2013
+      rating: 9.2
+
+knowledge:
+  label: 知识性阅读
+  books:
+    - id: 34447865
+      title: 西方哲学史
+      author: '[美] 斯通普夫 / 菲泽'
+      press: 北京联合出版公司
+      year: 2019
+      rating: 9.2
+    - id: 25842926
+      title: 理论入门：文学与文化理论导论
+      author: '[英] 彼得·巴里'
+      press: 南京大学出版社
+      year: 2014
+      rating: 9.2
+    - id: 1005354
+      title: 逻辑哲学论
+      author: '[奥] 维特根斯坦'
+      press: 商务印书馆
+      year: 1996
+      rating: 9.2
+    - id: 1012307
+      title: 规训与惩罚
+      author: '[法] 米歇尔·福柯'
+      press: 生活·读书·新知三联书店
+      year: 2003
+      rating: 9.3
+    - id: 10483002
+      title: 中国人史纲
+      author: 柏杨
+      press: 人民文学出版社
+      year: 2011
+      rating: 8.6

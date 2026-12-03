@@ -103,3 +103,7 @@
     <%- partial('_partial/comments') %>
     </div>
 </main>
+<%# 文章里放了「关于我」那套卡片（如《动画评分榜》的 {% about_anime_rank %}）时：进场、排序 %>
+<% if (/data-am-slot=/.test(page.content || '')) { %>
+<script src="<%- asset_url('static/about-me.js') %>" defer></script>
+<% } %>

@@ -1,10 +1,11 @@
-# 每天刷新首页的网易云周榜（源码仓库 Whatasiger/Whatasiger.XYZ）
+# 每天刷新网易云周榜与历史榜（首页 TO DO、「关于我」；源码仓库 Whatasiger/Whatasiger.XYZ）
 #
-# 只抓周榜、只替换线上站点仓库 Whatasiger.github.io 里的 /todo.json，不重建、不动其他文件：
+# 只抓榜单、只替换线上站点仓库 Whatasiger.github.io 里的 /todo.json，不重建、不动其他文件：
 # 源码是人工审核后才发布的（npm run source:publish），常落后于已部署的站点，
 # 若每天拿源码仓库整站重建部署，会把线上改回旧版。首页脚本读到比页面里新的 todo.json 就换上。
 #
 # 须先在仓库 Settings → Secrets 配好 DEPLOY_TOKEN：对 Whatasiger/Whatasiger.github.io 有 Contents 读写权限的 fine-grained token
+# 可选 secret NETEASE_COOKIE（本人账号的 MUSIC_U）：有它才抓得到真实播放次数，没有就只显示相对热度
 # 抓取失败（网易云接口变了 / 拒绝访问）时这次运行失败，线上保留旧榜
 
 name: 刷新周榜
@@ -49,6 +50,8 @@ jobs:
           git clone --depth 1 "https://x-access-token:${DEPLOY_TOKEN}@github.com/Whatasiger/Whatasiger.github.io.git" site
 
       - name: 抓取周榜
+        env:
+          NETEASE_COOKIE: ${{ secrets.NETEASE_COOKIE }}
         run: node tools/todo-refresh.js site/todo.json
 
       - name: 写回线上站点

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动画评分编辑器</title>
+<link rel="stylesheet" href="/static/fa/fa.css">
+<link rel="stylesheet" href="/static/glint.css">
+<link rel="stylesheet" href="/editor.css">
+<script>try { if (localStorage.getItem("score-editor-theme") === "light") document.documentElement.classList.add("se-light"); } catch (e) {}</script>
+</head>
+<body class="dark-theme">
+<script>if (document.documentElement.classList.contains("se-light")) document.body.classList.remove("dark-theme");</script>
+<main class="se-main">
+    <div class="se-wrap" id="app">
+        <p class="se-loading">读取中……</p>
+    </div>
+</main>
+<script src="/editor.js"></script>
+</body>
+</html>

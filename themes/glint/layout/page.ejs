@@ -11,3 +11,7 @@
         <%- partial('_partial/comments') %>
     </div>
 </main>
+<%# 「关于我」的卡片（scripts/about-me.js，正文里是占位、套模板时换成卡片）：进场、排序与实时刷新 %>
+<% if (/data-am-slot=/.test(page.content || '')) { %>
+<script src="<%- asset_url('static/about-me.js') %>" defer></script>
+<% } %>

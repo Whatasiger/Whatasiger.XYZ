@@ -14,13 +14,13 @@ comments: true
 
 ### **动画****（アニメ）**
 
-[所有我看过的动画](https://bgm.tv/anime/list/whatasiger/collect)
+{% about_anime %}
 
 ### **游戏**
 
-#### 	**· Galgame**
+#### 	**· AVG**
 
-​		[所有我玩过的Galgame](https://bgm.tv/game/list/whatasiger/collect?orderby=rate)
+{% about_galgame %}
 
 ---
 
@@ -58,19 +58,17 @@ comments: true
 
 ### **音乐**
 
-[我的网易云音乐主页](https://music.163.com/#/user/home?id=1929899165)
+{% about_music %}
 
 
 
 ### **阅读**
 
-未有整理记录，但最喜欢的文学作品是石黑一雄的《莫失莫忘》。
+{% about_books %}
 
 ### **写作**
 
-[小说](https://whatasiger.xyz/tags/%E5%B0%8F%E8%AF%B4/)
-
-[随笔](https://whatasiger.xyz/tags/%E9%9A%8F%E7%AC%94/)
+{% about_writing %}
 
 ### **围棋**
 
