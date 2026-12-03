@@ -213,7 +213,13 @@ function fmtAdj(n) { return n == null || n === 0 ? '—' : (n > 0 ? '+' : '−')
 function renderBoard(opts) {
   const scored = scoreItems(opts);
   const dims = scored.dims;
-  const items = scored.items;
+  // 默认按总评从高到低（待评的排最后；同分按 Bangumi 评分、原顺序），与 static/about-me.js 点表头的排序口径一致
+  const items = scored.items.map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) {
+    const x = a.g.total, y = b.g.total;
+    if ((x == null) !== (y == null)) return x == null ? 1 : -1;
+    if (x != null && x !== y) return y - x;
+    return (b.g.rate - a.g.rate) || (a.i - b.i);
+  }).map(function (o) { return o.g; });
   return renderBoardHtml(opts, dims, items);
 }
 
@@ -261,7 +267,7 @@ function renderBoardHtml(opts, dims, items) {
 
   const sortBtn = function (key, label, sub) {
     return '<button type="button" class="am-c am-c-' + key + '" role="columnheader" data-sort="' + key + '"' +
-      (key === 'rate' ? ' aria-sort="descending"' : '') + '>' +
+      (key === 'total' ? ' aria-sort="descending"' : '') + '>' +
       '<span>' + label + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '<i class="fa fa-angle-down" aria-hidden="true"></i></button>';
   };
 
@@ -310,7 +316,7 @@ function renderBoardHtml(opts, dims, items) {
         ? '<div class="am-board-tools"><button type="button" class="am-toggle" aria-pressed="false" data-toggle="no-adjust">' +
             '<span class="am-toggle-track" aria-hidden="true"><span class="am-toggle-knob"></span></span>不计调控分值</button></div>'
         : '') +
-      '<div class="am-board' + (opts.compact ? ' is-compact' : '') + (opts.adjust ? ' has-adjust' : '') + '" role="table" aria-label="' + esc(opts.aria) + '" data-sort="rate" data-dir="desc">' +
+      '<div class="am-board' + (opts.compact ? ' is-compact' : '') + (opts.adjust ? ' has-adjust' : '') + '" role="table" aria-label="' + esc(opts.aria) + '" data-sort="total" data-dir="desc">' +
         '<div class="am-board-head" role="row">' +
           '<span class="am-c am-c-rank" role="columnheader">#</span>' +
           sortBtn('name', '作品', '') +

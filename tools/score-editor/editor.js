@@ -13,7 +13,7 @@
     // 按作品名：中文按拼音，与英文 / 假名混排；数字按大小（第 2 季排在第 10 季前）
     var collator = new Intl.Collator("zh-Hans-CN-u-co-pinyin", { numeric: true, sensitivity: "base" });
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var state = { items: [], scores: {}, weights: {}, sort: "rate", dir: "desc", filter: "all", q: "" };
+    var state = { items: [], scores: {}, weights: {}, sort: "total", dir: "desc", filter: "all", q: "" };
     var rows = [];          // { item, li, inputs, cells }
     var body, board, statusEl, countEl;
 
