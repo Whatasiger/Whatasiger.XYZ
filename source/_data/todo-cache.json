@@ -2,15 +2,26 @@
   "bangumi": {
     "items": [
       {
-        "id": 146598,
-        "name": "十三机兵防卫圈",
+        "id": 248175,
+        "name": "辉夜大小姐想让我告白～天才们的恋爱头脑战～",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/2a/f7/248175_2w4zT.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/2a/f7/248175_2w4zT.jpg",
+        "epStatus": 4,
+        "eps": 12,
+        "updatedAt": "2026-12-11T22:59:41+08:00",
+        "url": "https://bgm.tv/subject/248175"
+      },
+      {
+        "id": 283730,
+        "name": "星际拓荒",
         "type": 4,
-        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/8a/54/146598_0sSje.jpg",
-        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/8a/54/146598_0sSje.jpg",
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ae/44/283730_mCa5A.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ae/44/283730_mCa5A.jpg",
         "epStatus": 0,
         "eps": 0,
-        "updatedAt": "2026-11-25T12:33:14+08:00",
-        "url": "https://bgm.tv/subject/146598"
+        "updatedAt": "2026-12-06T21:05:07+08:00",
+        "url": "https://bgm.tv/subject/283730"
       },
       {
         "id": 392026,
@@ -44,17 +55,6 @@
         "eps": 12,
         "updatedAt": "2026-11-09T23:24:47+08:00",
         "url": "https://bgm.tv/subject/484623"
-      },
-      {
-        "id": 248175,
-        "name": "辉夜大小姐想让我告白～天才们的恋爱头脑战～",
-        "type": 2,
-        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/2a/f7/248175_2w4zT.jpg",
-        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/2a/f7/248175_2w4zT.jpg",
-        "epStatus": 0,
-        "eps": 12,
-        "updatedAt": "2026-11-09T23:14:09+08:00",
-        "url": "https://bgm.tv/subject/248175"
       },
       {
         "id": 502499,
@@ -145,10 +145,37 @@
         "url": "https://bgm.tv/subject/845"
       }
     ],
-    "fetchedAt": "2026-12-03T07:45:57.401Z"
+    "fetchedAt": "2026-12-12T03:31:52.357Z"
   },
   "netease": {
     "songs": [
+      {
+        "id": 3382353202,
+        "name": "あの日の温度",
+        "artists": "海風邪",
+        "cover": "https://p2.music.126.net/XXBk5WhoB9E2FbcqkWytQw==/109951173225388935.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3382353202",
+        "plays": 0,
+        "score": 100
+      },
+      {
+        "id": 3382353204,
+        "name": "maria (Interlude)",
+        "artists": "海風邪",
+        "cover": "https://p2.music.126.net/XXBk5WhoB9E2FbcqkWytQw==/109951173225388935.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3382353204",
+        "plays": 0,
+        "score": 88
+      },
+      {
+        "id": 3382351740,
+        "name": "北極星",
+        "artists": "海風邪",
+        "cover": "https://p2.music.126.net/XXBk5WhoB9E2FbcqkWytQw==/109951173225388935.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3382351740",
+        "plays": 0,
+        "score": 76
+      },
       {
         "id": 2751619776,
         "name": "余花にみとれて (feat. 宵崎奏&朝比奈まふゆ&東雲絵名&暁山瑞希&MEIKO)",
@@ -156,91 +183,64 @@
         "cover": "https://p2.music.126.net/QbL0p72EPmZJTo0Xd7NStQ==/109951172089695834.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=2751619776",
         "plays": 0,
-        "score": 100
+        "score": 70
       },
       {
-        "id": 3403370101,
-        "name": "Hearts Glow",
-        "artists": "Hana Hope",
-        "cover": "https://p2.music.126.net/M48j0d0xH9UId5PHppUabw==/109951173526626603.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=3403370101",
+        "id": 3382353203,
+        "name": "遭難信号",
+        "artists": "海風邪",
+        "cover": "https://p2.music.126.net/XXBk5WhoB9E2FbcqkWytQw==/109951173225388935.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3382353203",
         "plays": 0,
-        "score": 45
+        "score": 52
+      },
+      {
+        "id": 2680390637,
+        "name": "オールトの雲",
+        "artists": "麻枝准 / やなぎなぎ",
+        "cover": "https://p2.music.126.net/EqNx3GUmG1J3IGRSl_2Mjg==/109951170534431873.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=2680390637",
+        "plays": 0,
+        "score": 52
+      },
+      {
+        "id": 1997152503,
+        "name": "夏気球",
+        "artists": "麻枝准 / やなぎなぎ",
+        "cover": "https://p2.music.126.net/Ou3mKy2eeUUWngLJvdTDWg==/109951169954567646.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=1997152503",
+        "plays": 0,
+        "score": 52
       },
       {
         "id": 26405133,
         "name": "Girl meets NUMBER GIRL",
         "artists": "きのこ帝国",
-        "cover": "https://p1.music.126.net/4O2l1Fu4KzWbUFgM74rUXg==/109951163560123951.jpg?param=80y80",
+        "cover": "https://p2.music.126.net/4O2l1Fu4KzWbUFgM74rUXg==/109951163560123951.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=26405133",
         "plays": 0,
-        "score": 26
-      },
-      {
-        "id": 3355480215,
-        "name": "火葬",
-        "artists": "ヨルシカ",
-        "cover": "https://p1.music.126.net/julupzshXmt9a12XntgLSg==/109951172835515141.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=3355480215",
-        "plays": 0,
-        "score": 23
-      },
-      {
-        "id": 2111993053,
-        "name": "妄想感傷代償連盟 (feat. 宵崎奏&東雲絵名&初音ミク)",
-        "artists": "25時、ナイトコードで。 / 初音ミク",
-        "cover": "https://p1.music.126.net/34bAWT5rC6Mp2EgE8kXdVA==/109951169212932094.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2111993053",
-        "plays": 0,
-        "score": 23
+        "score": 47
       },
       {
         "id": 438580723,
         "name": "雨上がり",
         "artists": "きのこ帝国",
-        "cover": "https://p1.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
+        "cover": "https://p2.music.126.net/9kgIXjxfcDR335N4Hljnjg==/17918740998092311.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=438580723",
         "plays": 0,
-        "score": 19
+        "score": 41
       },
       {
-        "id": 2744488734,
-        "name": "天体",
-        "artists": "RAY",
-        "cover": "https://p1.music.126.net/LcsEn0Yz6g_7Go401fzPIA==/109951171991978996.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2744488734",
+        "id": 3355480215,
+        "name": "火葬",
+        "artists": "ヨルシカ",
+        "cover": "https://p2.music.126.net/julupzshXmt9a12XntgLSg==/109951172835515141.jpg?param=80y80",
+        "url": "https://music.163.com/#/song?id=3355480215",
         "plays": 0,
-        "score": 15
-      },
-      {
-        "id": 3363527827,
-        "name": "芽吹くとき",
-        "artists": "yonige",
-        "cover": "https://p1.music.126.net/mkcHO_3dQ9jgyoK6fpFCmw==/109951172946101598.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=3363527827",
-        "plays": 0,
-        "score": 6
-      },
-      {
-        "id": 26089126,
-        "name": "未使用曲３",
-        "artists": "麻枝准",
-        "cover": "https://p1.music.126.net/mxPdiAzTIGcrGZzWD-buCw==/109951169976600620.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=26089126",
-        "plays": 0,
-        "score": 6
-      },
-      {
-        "id": 2111740365,
-        "name": "itsuka",
-        "artists": "ひとひら",
-        "cover": "https://p1.music.126.net/19xlS-oxqi3yG7890PEehA==/109951173986849987.jpg?param=80y80",
-        "url": "https://music.163.com/#/song?id=2111740365",
-        "plays": 0,
-        "score": 6
+        "score": 41
       }
     ],
-    "fetchedAt": "2026-12-03T07:46:01.373Z"
+    "fetchedAt": "2026-12-12T03:31:51.414Z"
   },
   "bangumiFav": {
     "items": [
@@ -414,6 +414,19 @@
         "year": "2011"
       },
       {
+        "id": 332649,
+        "name": "漂流少年",
+        "type": 2,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/30/fb/332649_32TAQ.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/30/fb/332649_32TAQ.jpg",
+        "epStatus": 12,
+        "eps": 12,
+        "updatedAt": "2024-07-19T02:15:32+08:00",
+        "url": "https://bgm.tv/subject/332649",
+        "rate": 9,
+        "year": "2021"
+      },
+      {
         "id": 325285,
         "name": "奇巧计程车",
         "type": 2,
@@ -467,7 +480,7 @@
       }
     ],
     "total": 226,
-    "fetchedAt": "2026-12-03T07:46:03.686Z"
+    "fetchedAt": "2026-12-12T03:31:54.433Z"
   },
   "neteaseAll": {
     "songs": [
@@ -487,7 +500,7 @@
         "cover": "https://p1.music.126.net/Ou3mKy2eeUUWngLJvdTDWg==/109951169954567646.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=1997152503",
         "plays": 0,
-        "score": 58
+        "score": 59
       },
       {
         "id": 1806095503,
@@ -511,7 +524,7 @@
         "id": 1311345874,
         "name": "ポケットをふくらませて",
         "artists": "rionos / VISUAL ARTS / Key",
-        "cover": "https://p2.music.126.net/MVWKZCUCNQocuhMRBpL-Qw==/109951169976613728.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/MVWKZCUCNQocuhMRBpL-Qw==/109951169976613728.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=1311345874",
         "plays": 0,
         "score": 49
@@ -520,7 +533,7 @@
         "id": 4937357,
         "name": "夜の向日葵",
         "artists": "松本文紀",
-        "cover": "https://p2.music.126.net/3rtl6iK4Cue6mhE02ZNj2A==/109951166171557761.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/3rtl6iK4Cue6mhE02ZNj2A==/109951166171557761.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=4937357",
         "plays": 0,
         "score": 47
@@ -529,7 +542,7 @@
         "id": 26089099,
         "name": "Song for friends",
         "artists": "Rita / 麻枝准",
-        "cover": "https://p2.music.126.net/mxPdiAzTIGcrGZzWD-buCw==/109951169976600620.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/mxPdiAzTIGcrGZzWD-buCw==/109951169976600620.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=26089099",
         "plays": 0,
         "score": 37
@@ -538,7 +551,7 @@
         "id": 2001636773,
         "name": "After You Sleep",
         "artists": "rionos",
-        "cover": "https://p2.music.126.net/9E2RYkB2T2HPj4z06JQfFg==/109951168090919152.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/9E2RYkB2T2HPj4z06JQfFg==/109951168090919152.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=2001636773",
         "plays": 0,
         "score": 22
@@ -547,39 +560,25 @@
         "id": 2131049017,
         "name": "Bougainvillea",
         "artists": "麻枝准 / やなぎなぎ",
-        "cover": "https://p2.music.126.net/ak7ancAf7m7RJkGGfxeFWg==/109951169954587957.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/ak7ancAf7m7RJkGGfxeFWg==/109951169954587957.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=2131049017",
         "plays": 0,
-        "score": 18
+        "score": 19
       },
       {
         "id": 2135692870,
         "name": "陽のさす向こうへ",
         "artists": "She is Legend",
-        "cover": "https://p2.music.126.net/iCpzMatNqnemDC12kDVRkw==/109951169412429747.jpg?param=80y80",
+        "cover": "https://p1.music.126.net/iCpzMatNqnemDC12kDVRkw==/109951169412429747.jpg?param=80y80",
         "url": "https://music.163.com/#/song?id=2135692870",
         "plays": 0,
         "score": 17
       }
     ],
-    "fetchedAt": "2026-12-03T07:45:59.483Z"
+    "fetchedAt": "2026-12-12T03:31:51.498Z"
   },
   "bangumiGames": {
     "items": [
-      {
-        "id": 1126,
-        "name": "时空轮回",
-        "type": 4,
-        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ff/ee/1126_wtoHO.jpg",
-        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ff/ee/1126_wtoHO.jpg",
-        "epStatus": 0,
-        "eps": 0,
-        "updatedAt": "2026-09-04T21:38:13+08:00",
-        "url": "https://bgm.tv/subject/1126",
-        "rate": 10,
-        "year": "2002",
-        "original": "Ever17 -the out of infinity-"
-      },
       {
         "id": 4022,
         "name": "Rewrite",
@@ -593,6 +592,34 @@
         "rate": 10,
         "year": "2011",
         "original": ""
+      },
+      {
+        "id": 146598,
+        "name": "十三机兵防卫圈",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/8a/54/146598_0sSje.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/8a/54/146598_0sSje.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-12-06T02:50:16+08:00",
+        "url": "https://bgm.tv/subject/146598",
+        "rate": 9,
+        "year": "2019",
+        "original": "十三機兵防衛圏"
+      },
+      {
+        "id": 1126,
+        "name": "时空轮回",
+        "type": 4,
+        "cover": "https://lain.bgm.tv/r/200/pic/cover/l/ff/ee/1126_wtoHO.jpg",
+        "poster": "https://lain.bgm.tv/r/400/pic/cover/l/ff/ee/1126_wtoHO.jpg",
+        "epStatus": 0,
+        "eps": 0,
+        "updatedAt": "2026-09-04T21:38:13+08:00",
+        "url": "https://bgm.tv/subject/1126",
+        "rate": 9,
+        "year": "2002",
+        "original": "Ever17 -the out of infinity-"
       },
       {
         "id": 259061,
@@ -777,7 +804,7 @@
         "original": ""
       }
     ],
-    "fetchedAt": "2026-12-03T07:45:57.008Z"
+    "fetchedAt": "2026-12-12T03:31:52.563Z"
   },
   "bangumiRated": {
     "items": [
@@ -871,6 +898,13 @@
         "rate": 9,
         "updatedAt": "2024-10-06T17:11:33+08:00",
         "url": "https://bgm.tv/subject/10380"
+      },
+      {
+        "id": 332649,
+        "name": "漂流少年",
+        "rate": 9,
+        "updatedAt": "2024-07-19T02:15:32+08:00",
+        "url": "https://bgm.tv/subject/332649"
       },
       {
         "id": 325285,
@@ -1167,13 +1201,6 @@
         "url": "https://bgm.tv/subject/44693"
       },
       {
-        "id": 332649,
-        "name": "漂流少年",
-        "rate": 8,
-        "updatedAt": "2024-07-19T02:15:32+08:00",
-        "url": "https://bgm.tv/subject/332649"
-      },
-      {
         "id": 240038,
         "name": "青春猪头少年不会梦到兔女郎学姐",
         "rate": 8,
@@ -1438,20 +1465,6 @@
         "rate": 7,
         "updatedAt": "2025-05-30T21:47:15+08:00",
         "url": "https://bgm.tv/subject/283643"
-      },
-      {
-        "id": 88438,
-        "name": "Little Busters! 番外篇",
-        "rate": 7,
-        "updatedAt": "2025-05-27T22:08:26+08:00",
-        "url": "https://bgm.tv/subject/88438"
-      },
-      {
-        "id": 386195,
-        "name": "特别篇 吹响吧！上低音号～合奏比赛～",
-        "rate": 7,
-        "updatedAt": "2025-05-25T21:31:31+08:00",
-        "url": "https://bgm.tv/subject/386195"
       },
       {
         "id": 216372,
@@ -1881,6 +1894,20 @@
         "url": "https://bgm.tv/subject/22505"
       },
       {
+        "id": 88438,
+        "name": "Little Busters! 番外篇",
+        "rate": 6,
+        "updatedAt": "2025-05-27T22:08:26+08:00",
+        "url": "https://bgm.tv/subject/88438"
+      },
+      {
+        "id": 386195,
+        "name": "特别篇 吹响吧！上低音号～合奏比赛～",
+        "rate": 6,
+        "updatedAt": "2025-05-25T21:31:31+08:00",
+        "url": "https://bgm.tv/subject/386195"
+      },
+      {
         "id": 304065,
         "name": "工作细胞BLACK",
         "rate": 6,
@@ -2203,6 +2230,13 @@
         "url": "https://bgm.tv/subject/363957"
       },
       {
+        "id": 218711,
+        "name": "DARLING in the FRANXX",
+        "rate": 4,
+        "updatedAt": "2025-07-14T22:36:16+08:00",
+        "url": "https://bgm.tv/subject/218711"
+      },
+      {
         "id": 425909,
         "name": "夜晚的水母不会游泳",
         "rate": 4,
@@ -2252,13 +2286,6 @@
         "url": "https://bgm.tv/subject/210233"
       },
       {
-        "id": 218711,
-        "name": "DARLING in the FRANXX",
-        "rate": 3,
-        "updatedAt": "2025-07-14T22:36:16+08:00",
-        "url": "https://bgm.tv/subject/218711"
-      },
-      {
         "id": 331935,
         "name": "奇蛋物语 特别篇",
         "rate": 3,
@@ -2287,6 +2314,6 @@
         "url": "https://bgm.tv/subject/454684"
       }
     ],
-    "fetchedAt": "2026-12-03T07:46:03.686Z"
+    "fetchedAt": "2026-12-12T03:31:54.433Z"
   }
 }

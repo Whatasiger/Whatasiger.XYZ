@@ -1898,14 +1898,12 @@ html:is(.cw-leaving, .cw-back) .cw-card-sub { view-transition-name: cw-hero-sub;
     .cw-soon-tape { width: 76px; height: 20px; left: 26px; }
 }
 /* 一镜到底去预告页（head.ejs 的 leaveToSoon 在 pageswap 时挂 soon-leaving）：卡片 → 拼贴的夜空底片，胶带、载波、标题、手写字各自配对
-   快照前把悬停 / 按下的动效直接收回静止状态；编排见本文件「CW 预告页」末尾 */
+   从按下时的实际字距、位置与波形接续；编排见本文件「CW 预告页」末尾 */
 html.soon-leaving .post-item.cw-card.is-soon { view-transition-name: soon-sheet; }
 html.soon-leaving .post-item.cw-card.is-soon .cw-soon-tape { view-transition-name: soon-tape; }
 html.soon-leaving .post-item.cw-card.is-soon .cw-card-wave-box { view-transition-name: soon-wave; }
-html.soon-leaving .post-item.cw-card.is-soon .cw-card-title { view-transition-name: soon-title; letter-spacing: .04em; transform: none; transition: none; }
-html.soon-leaving .post-item.cw-card.is-soon .cw-soon-hand { view-transition-name: soon-hand; transform: none; transition: none; }
-html.soon-leaving .post-item.cw-card.is-soon .cw-card-strand { stroke: rgba(228, 228, 224, .38); transform: none; transition: none; }
-html.soon-leaving .post-item.cw-card.is-soon .cw-card-strand.is-ghost { stroke: rgba(174, 191, 214, .16); transform: translateY(5px) scaleY(.7); }
+html.soon-leaving .post-item.cw-card.is-soon .cw-card-title { view-transition-name: soon-title; }
+html.soon-leaving .post-item.cw-card.is-soon .cw-soon-hand { view-transition-name: soon-hand; }
 
 /* 反向：从 /carrier_wave/ 回到首页，整屏收回成卡片（cw-back 只在这次过渡期间挂在 html 上） */
 /* 文章卡片的逐张浮出由过渡代替，不再重播 */
@@ -5888,7 +5886,7 @@ html.gizmo-from-leaf .gizmo-head > :not(.gizmo-emblem), html.gizmo-from-leaf .gi
 /* 预告卡片一镜到底（首页 → 预告页，脚本见 _partial/soon-vt.ejs，卡片一侧的挂名见「预告卡片」一节）：
    - 卡片沉成夜空底片（边放大边转到贴歪的角度，vtFlip 带旋转），胶带跟着贴到底片左上角，载波、标题落到底片上
    - 手写的 Coming soon 从卡片上飞到纸条上，奶白墨迹在途中换成深色墨水；纸条本身随页面淡入，不再「落下」，也不再重写一遍
-   - 色卡、刻度条、邮票、邮戳先藏着（soon-scraps-wait），底片快落定时依次落下
+   - 色卡、刻度条、邮票、邮戳只在快照层动画，底片快落定时依次落下
    - 所有碎片都单独挂名、各成一组，组的 z-index 照抄它们在画板里的层叠：留在 root 里的话会被底片组整个压住，过渡一结束才突然冒到上面；
      而且 root 里有东西在动时整张 root 快照（连同模糊的背景）每帧都要重绘，是卡顿的主因
    - 背景直接落到预告页的模糊（不再走一遍模糊度过渡），由 root 的交叉淡化从清晰换成模糊 */
@@ -5904,14 +5902,11 @@ html.soon-from-card .soon-stamp { view-transition-name: soon-stamp; }
 html.soon-from-card .soon-postmark { view-transition-name: soon-postmark; }
 html.soon-from-card body:before { transition: none !important; }
 /* 带名元素与手写字所在的纸条保持静止；soon-card-in 常驻，自带的入场一旦恢复就会重播 */
-html.soon-card-in .soon-sheet, html.soon-card-in .soon-note { animation: none; }
+html.soon-card-in :is(.soon-scrap, .soon-postmark) { animation: none; }
 html.soon-card-in .soon-page .soon-hand { animation: none; clip-path: none; }
-html.soon-card-in .soon-postmark { animation-delay: .75s; }
-html.soon-scraps-wait :is(.soon-chips, .soon-dial, .soon-stamp, .soon-postmark) { animation: none; opacity: 0; }
-
 html.soon-from-card::view-transition-group(*) {   /* 起步柔和些：太靠前的曲线前 200ms 就走完八成，大卡片像是一闪而过（新页首几帧常掉帧，也正好藏住） */
     animation-duration: .9s;
-    animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+    animation-timing-function: cubic-bezier(.26, .68, .14, 1);
 }
 /* 层叠与画板一致：色卡 < 底片（载波、标题、胶带在它上面）< 刻度条、邮票 < 纸条（手写字在它上面）< 邮戳 */
 html.soon-from-card::view-transition-group(soon-chips) { z-index: 1; }
@@ -5924,17 +5919,47 @@ html.soon-from-card::view-transition-group(soon-stamp) { z-index: 6; }
 html.soon-from-card::view-transition-group(soon-note) { z-index: 7; }
 html.soon-from-card::view-transition-group(soon-hand) { z-index: 8; animation-duration: 1s; animation-timing-function: cubic-bezier(.3, 1.2, .5, 1); }
 html.soon-from-card::view-transition-group(soon-postmark) { z-index: 9; }
-/* 只在新页存在的碎片：落下动画在实时快照里照常播；快照层自己也按同样的延时淡入（撤掉 soon-scraps-wait 那一刻才开始），
-   等待期间藏着，不依赖元素自身的透明度是否算进快照 */
-html.soon-scraps-wait::view-transition-new(soon-chips),
-html.soon-scraps-wait::view-transition-new(soon-dial),
-html.soon-scraps-wait::view-transition-new(soon-stamp),
-html.soon-scraps-wait::view-transition-new(soon-postmark) { animation: none; opacity: 0; }
-html.soon-from-card:not(.soon-scraps-wait)::view-transition-new(soon-chips) { animation: post-vt-in .3s ease-out .2s both; }
-html.soon-from-card:not(.soon-scraps-wait)::view-transition-new(soon-dial) { animation: post-vt-in .3s ease-out .5s both; }
-html.soon-from-card:not(.soon-scraps-wait)::view-transition-new(soon-stamp) { animation: post-vt-in .3s ease-out .6s both; }
-html.soon-from-card:not(.soon-scraps-wait)::view-transition-new(soon-postmark) { animation: post-vt-in .2s ease-out .75s both; }
-/* 纸条：很快变得不透明、轻轻放下（略大、偏上 → 落定），不慢慢淡入——半透明时压在下面的底片角和米色胶带会透出来 */
+/* 快照组沿屏幕竖直方向落下，缩放绕纸片自身中心。位移为画板宽度的 3%，
+   按画板比例和碎片高度折算，避免在 pagereveal 同步排版。邮票高为自身宽的 5/4。
+   延时含底片先行的 .38s，收尾与最后一层淡入同步，避免延长整页过渡。 */
+html.soon-from-card::view-transition-group(soon-chips) {
+    --land: .58s; --fall: .65s; --lift: calc(-3% * 16 / 11 / .5);
+}
+html.soon-from-card::view-transition-group(soon-dial) {
+    --land: .88s; --fall: .5s; --lift: calc(-3% * 16 / 11 / .095);
+}
+html.soon-from-card::view-transition-group(soon-stamp) {
+    --land: .98s; --fall: .4s; --lift: calc(-3% * 4 / 5 / .14);
+}
+@media (max-width: 599px) {
+    html.soon-from-card::view-transition-group(soon-chips) { --lift: calc(-3% * 3 / 4.4 / .24); }
+    html.soon-from-card::view-transition-group(soon-dial) { --lift: calc(-3% * 3 / 4.4 / .075); }
+    html.soon-from-card::view-transition-group(soon-stamp) { --lift: calc(-3% * 4 / 5 / .25); }
+}
+html.soon-from-card::view-transition-group(soon-chips),
+html.soon-from-card::view-transition-group(soon-dial),
+html.soon-from-card::view-transition-group(soon-stamp) {
+    --drop-ease: cubic-bezier(.22, .82, .36, 1);
+    animation: soon-lower var(--fall) var(--drop-ease) var(--land) backwards;
+}
+@keyframes soon-lower { from { translate: 0 var(--lift); } }
+html.soon-from-card::view-transition-image-pair(soon-chips),
+html.soon-from-card::view-transition-image-pair(soon-dial),
+html.soon-from-card::view-transition-image-pair(soon-stamp) {
+    animation: post-vt-in .3s ease-out var(--land) backwards;
+}
+html.soon-from-card::view-transition-new(soon-chips),
+html.soon-from-card::view-transition-new(soon-dial),
+html.soon-from-card::view-transition-new(soon-stamp) {
+    animation: soon-settle var(--fall) var(--drop-ease) var(--land) backwards;
+}
+@keyframes soon-settle {
+    from { scale: 1.06; opacity: 0; }
+    50% { opacity: 1; }
+}
+html.soon-from-card::view-transition-image-pair(soon-postmark) { animation: post-vt-in .2s ease-out 1.13s backwards; }
+html.soon-from-card::view-transition-new(soon-postmark) { animation: soon-thunk .25s cubic-bezier(.25, 1.35, .48, 1) 1.13s backwards; }
+/* 纸条快速不透明放下，手写字换墨时纸面已经就位 */
 html.soon-from-card::view-transition-new(soon-note) { animation: soon-note-lay .5s cubic-bezier(.3, 1.15, .5, 1) .06s both; }
 @keyframes soon-note-lay {
     from { opacity: 0; transform: translateY(-12px) scale(1.04); }

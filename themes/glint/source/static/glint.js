@@ -103,18 +103,104 @@ var Glint = function (config) {
     // 模糊度要变（拖设置滑块）时先退回 CSS 模糊实时预览，松手后再重新烘焙；水波纹读到的是烤好的图 + 无模糊，结果一致
     // 首页指针移上文章卡片时，还会按文章页的模糊度把那张封面预先烤好（prebake），文章页首帧就直接用上（见 head.ejs），
     // 一镜到底的全程都没有实时的全屏模糊
-    // 抖动：每个通道加上 ±1 级的三角分布噪点，把 8 位色深下暗部平滑渐变的台阶（色带）打散成看不出的细颗粒
-    // 浏览器合成只有 8 位，10bit 屏幕也一样会出台阶；噪点幅度只有 1 级，肉眼看不出颗粒。背景烘焙与卡片模糊层共用
-    function dither(ctx, w, h) {
+    // 此函数也会独立运行在 Worker 中，不能引用外层变量。两条路径共用尺寸、滤镜与 PNG 编码。
+    function renderBlur(img, opts, done) {
+        var w = opts.w, h = opts.h, r = opts.radius;
+        var offline = typeof document === "undefined";
+        function canvas(width, height) {
+            if (offline) return new OffscreenCanvas(width, height);
+            var c = document.createElement("canvas");
+            c.width = width;
+            c.height = height;
+            return c;
+        }
         try {
-            var data = ctx.getImageData(0, 0, w, h);
-            var d = data.data;
-            for (var i = 0; i < d.length; i += 4) {
-                var n = Math.random() - Math.random();     // -1 ~ 1，三角分布
-                d[i] += n; d[i + 1] += n; d[i + 2] += n;   // Uint8ClampedArray 会自动四舍五入并夹在 0–255
+            var target = canvas(w, h);
+            var ctx = target.getContext("2d");
+            ctx.filter = "blur(" + r + "px)" + (opts.bright === 1 ? "" : " brightness(" + opts.bright + ")");
+            if (ctx.filter && ctx.filter.indexOf("blur") !== -1) {
+                ctx.drawImage(img, 0, 0, w, h);
+            } else {
+                if (offline) { done(null); return; } // 主线程可能支持滤镜
+                var f = Math.max(1, r * 1.5);
+                var s = canvas(Math.max(1, Math.round(w / f)), Math.max(1, Math.round(h / f)));
+                var small = s.getContext("2d");
+                small.imageSmoothingQuality = "high";
+                small.drawImage(img, 0, 0, s.width, s.height);
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(s, 0, 0, w, h);
+                if (opts.bright !== 1) {
+                    ctx.globalCompositeOperation = "source-atop";
+                    ctx.fillStyle = "rgba(0, 0, 0, " + (1 - opts.bright) + ")";
+                    ctx.fillRect(0, 0, w, h);
+                }
             }
-            ctx.putImageData(data, 0, 0);
-        } catch (e) {}      // 跨域图片画进来后画布被污染、读不出像素：不抖动（导出也会失败，退回 CSS 模糊）
+            if (opts.fine) {
+                var pixels = ctx.getImageData(0, 0, w, h);
+                var d = pixels.data;
+                // 三角分布取整后 ±1 各占 1/8，其余像素保持原值。
+                for (var i = 0; i < d.length; i += 4) {
+                    var v = Math.random();
+                    if (v >= 0.25) continue;
+                    var n = v < 0.125 ? -1 : 1;
+                    d[i] += n; d[i + 1] += n; d[i + 2] += n;
+                }
+                ctx.putImageData(pixels, 0, 0);
+            }
+            if (offline) target.convertToBlob({ type: "image/png" }).then(done, function () { done(null); });
+            else target.toBlob(done, "image/png");
+        } catch (err) { done(null); }
+    }
+
+    var blurWorker = null, blurJobs = new Map(), blurId = 0;
+    var canOffload = !!(window.Worker && window.OffscreenCanvas && window.createImageBitmap);
+    function startBlurWorker() {
+        function handle(render, e) {
+            var job = e.data;
+            render(job.img, job.opts, function (blob) {
+                self.postMessage({ id: job.id, blob: blob });
+            });
+            job.img.close();
+        }
+        var source = "self.onmessage=(" + handle.toString() + ").bind(null," + renderBlur.toString() + ");";
+        var url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+        try { blurWorker = new Worker(url); }
+        finally { URL.revokeObjectURL(url); }
+        blurWorker.onmessage = function (e) {
+            var finish = blurJobs.get(e.data.id);
+            blurJobs.delete(e.data.id);
+            if (finish) finish(e.data.blob);
+        };
+        blurWorker.onerror = blurWorker.onmessageerror = function () {
+            canOffload = false;
+            if (blurWorker) blurWorker.terminate();
+            blurWorker = null;
+            blurJobs.forEach(function (finish) { finish(null); });
+            blurJobs.clear();
+        };
+    }
+    function bakeImage(img, opts, cb) {
+        function finish(blob) {
+            if (blob) cb(blob);
+            else renderBlur(img, opts, cb);
+        }
+        if (!canOffload) { finish(null); return; }
+        try {
+            if (!blurWorker) startBlurWorker();
+            createImageBitmap(img).then(function (bitmap) {
+                var id = ++blurId;
+                try {
+                    blurWorker.postMessage({ id: id, img: bitmap, opts: opts }, [bitmap]);
+                    blurJobs.set(id, finish);
+                } catch (err) {
+                    bitmap.close();
+                    finish(null);
+                }
+            }, function () { finish(null); });
+        } catch (err) {
+            canOffload = false;
+            finish(null);
+        }
     }
 
     var bgBake = (function () {
@@ -137,27 +223,7 @@ var Glint = function (config) {
                 var w = Math.max(1, Math.round(img.naturalWidth * k));
                 var h = Math.max(1, Math.round(img.naturalHeight * k));
                 var r = blur * k / cover;                    // CSS 模糊半径换算成画布像素
-                var c = document.createElement("canvas");
-                c.width = w;
-                c.height = h;
-                var ctx = c.getContext("2d");
-                ctx.filter = "blur(" + r + "px)";
-                if (ctx.filter && ctx.filter.indexOf("blur") !== -1) {
-                    ctx.drawImage(img, 0, 0, w, h);
-                } else {
-                    // 不支持 canvas 滤镜（旧版 Safari）：先缩小再放大，近似模糊
-                    var f = Math.max(1, r * 1.5);
-                    var s = document.createElement("canvas");
-                    s.width = Math.max(1, Math.round(w / f));
-                    s.height = Math.max(1, Math.round(h / f));
-                    var sctx = s.getContext("2d");
-                    sctx.imageSmoothingQuality = "high";
-                    sctx.drawImage(img, 0, 0, s.width, s.height);
-                    ctx.imageSmoothingQuality = "high";
-                    ctx.drawImage(s, 0, 0, w, h);
-                }
-                if (fine) dither(ctx, w, h);
-                c.toBlob(function (blob) { cb(blob || null); }, "image/png");
+                bakeImage(img, { w: w, h: h, radius: r, bright: 1, fine: fine }, cb);
             } catch (e) {
                 cb(null);           // 跨域图片等无法导出时，保持 CSS 模糊
             }
@@ -249,10 +315,10 @@ var Glint = function (config) {
 
         // 预烤：src 为文章页将用的背景图（只作标识），from 为实际拿来烤的图——卡片上已经加载好的那档封面（同一张图的缩小版，
         // 模糊后看不出差别，不必等原图下载：手机上点下去到跳转只有一两百毫秒，等原图多半来不及），blur 为文章页的模糊度
-        // 结果以 data URL 存进 sessionStorage（一个数组，新的在前，最多 6 张 / 约 2.4M 字符），供下一页首帧使用；
+        // 结果以 data URL 存进 sessionStorage（索引数组中新的在前，最多 6 张 / 约 2.4M 字符），供下一页首帧使用；
         // 它同时是一镜到底里封面组的模糊层（post-vt.ejs），所以卡片一进视口就烤，不等悬停 / 按下
         // 只比对图、模糊度、视口宽度：手机地址栏伸缩会改视口高度，而背景按 cover 铺、差一点高度无妨（head.ejs 取用时同样放宽）
-        // 已烤好的条目在内存里记一份（标识同 tag）：悬停卡片时每次都要查，不能每次从 sessionStorage 读出几 MB 再 JSON.parse——
+        // 已烤好的条目在内存里记一份（标识同 tag）：悬停卡片时每次都要查，不能每次从 sessionStorage 读出索引再 JSON.parse——
         // 那是同步的主线程长活，正赶上刚开始的悬停过渡时，会让离开时的回程过渡被跳过（卡片硬切回原样）
         // 只有首页会写这个列表；从往返缓存回来时别的首页实例可能改过，作废重读
         var prebaking = {}, prebaked = null;
@@ -284,16 +350,28 @@ var Glint = function (config) {
                     var fr = new FileReader();
                     fr.onload = function () {
                         end();
-                        var entry = { src: src, blur: blur, w: w, h: window.innerHeight, url: fr.result };
+                        var entry = { src: src, blur: blur, w: w, h: window.innerHeight, slot: PREBAKE_KEY + ":" + src, size: fr.result.length };
                         var list = prebakeList().filter(function (p) { return p.src !== src; });
                         list.unshift(entry);
-                        var size = function () { return list.reduce(function (n, p) { return n + p.url.length; }, 0); };
-                        while (list.length > 1 && (list.length > 6 || size() > 2.4e6)) list.pop();
+                        var size = function () { return list.reduce(function (n, p) { return n + (p.size || p.url.length); }, 0); };
+                        // 索引与 PNG 分开存，滚动时只写新图，目标页只读命中的一张。
+                        function evict() {
+                            var last = list.pop();
+                            if (last.slot) sessionStorage.removeItem(last.slot);
+                        }
                         try {
+                            while (list.length > 1 && (list.length > 6 || size() > 2.4e6)) evict();
+                            sessionStorage.setItem(entry.slot, fr.result);
                             sessionStorage.setItem(PREBAKE_KEY, JSON.stringify(list));
                             rememberPrebaked(list);
                         } catch (e) {
-                            try { sessionStorage.setItem(PREBAKE_KEY, JSON.stringify([entry])); rememberPrebaked([entry]); }
+                            try {
+                                while (list.length) evict();
+                                sessionStorage.removeItem(PREBAKE_KEY);
+                                sessionStorage.setItem(entry.slot, fr.result);
+                                sessionStorage.setItem(PREBAKE_KEY, JSON.stringify([entry]));
+                                rememberPrebaked([entry]);
+                            }
                             catch (e2) { rememberPrebaked([]); }
                         }
                     };
@@ -542,7 +620,8 @@ var Glint = function (config) {
         }
         function sync(jump) {
             target = readP();
-            val.textContent = opt.format(parseFloat(input.value) || 0);
+            var label = opt.format(parseFloat(input.value) || 0);
+            if (val.textContent !== label) val.textContent = label;
             if (jump) { x = target; v = 0; }
             if (!frame) frame = requestAnimationFrame(step);
         }
@@ -1492,13 +1571,23 @@ var Glint = function (config) {
         var els = [].slice.call(document.querySelectorAll(".post-item.card-style:not(.cw-card) .post-card-blur, .post-item.card-style:not(.cw-card) .post-card-soft"));
         if (!els.length) return;
         var queue = [], busy = false;
+        // 快滚时先处理视口内的封面，离屏层仍按入队顺序在空闲时完成。
+        var visible = new Set();
+        var visibility = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) visible.add(entry.target);
+                else visible.delete(entry.target);
+            });
+        });
         var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 60); };
 
         function pump() {
             if (busy || !queue.length) return;
             busy = true;
             idle(function () {
-                bake(queue.shift(), function () { busy = false; pump(); });
+                var next = queue.findIndex(function (el) { return visible.has(el); });
+                var layer = queue.splice(Math.max(0, next), 1)[0];
+                bake(layer, function () { busy = false; pump(); });
             }, { timeout: 1500 });
         }
         function bake(el, done) {
@@ -1513,6 +1602,7 @@ var Glint = function (config) {
             var BLUR = L.blur, BRIGHT = L.bright, Q = L.q * DPR;
             if (!m || !w || !h) { done(); return; }
             var img = new Image();
+            img.decoding = "async";
             img.onerror = done;
             img.onload = function () {
                 try {
@@ -1521,31 +1611,7 @@ var Glint = function (config) {
                     var cw = Math.max(1, Math.round(img.naturalWidth * k));
                     var ch = Math.max(1, Math.round(img.naturalHeight * k));
                     var r = BLUR * Q;
-                    var canvas = document.createElement("canvas");
-                    canvas.width = cw;
-                    canvas.height = ch;
-                    var ctx = canvas.getContext("2d");
-                    ctx.filter = "blur(" + r + "px) brightness(" + BRIGHT + ")";
-                    if (ctx.filter && ctx.filter.indexOf("blur") !== -1) {
-                        ctx.drawImage(img, 0, 0, cw, ch);
-                    } else {
-                        // 不支持 canvas 滤镜（旧版 Safari）：先缩小再放大近似模糊，再叠一层黑压暗
-                        var f = Math.max(1, r * 1.5);
-                        var s = document.createElement("canvas");
-                        s.width = Math.max(1, Math.round(cw / f));
-                        s.height = Math.max(1, Math.round(ch / f));
-                        var sctx = s.getContext("2d");
-                        sctx.imageSmoothingQuality = "high";
-                        sctx.drawImage(img, 0, 0, s.width, s.height);
-                        ctx.imageSmoothingQuality = "high";
-                        ctx.drawImage(s, 0, 0, cw, ch);
-                        ctx.globalCompositeOperation = "source-atop";
-                        ctx.fillStyle = "rgba(0, 0, 0, " + (1 - BRIGHT) + ")";
-                        ctx.fillRect(0, 0, cw, ch);
-                    }
-                    dither(ctx, cw, ch);
-                    // 导出用无损 PNG：有损 WebP 按小方块压缩、色度减半，在这种很暗又几乎平滑的区域会压出一格一格的方块
-                    canvas.toBlob(function (blob) {
+                    bakeImage(img, { w: cw, h: ch, radius: r, bright: BRIGHT, fine: true }, function (blob) {
                         if (!blob) { done(); return; }
                         var url = URL.createObjectURL(blob);
                         var pre = new Image();
@@ -1560,7 +1626,7 @@ var Glint = function (config) {
                             if (old) URL.revokeObjectURL(old);
                             done();
                         }, function () { URL.revokeObjectURL(url); done(); });
-                    }, "image/png");
+                    });
                 } catch (e) {
                     done();     // 无法导出时保持 CSS 滤镜
                 }
@@ -1576,7 +1642,7 @@ var Glint = function (config) {
             });
             pump();
         }, { rootMargin: "400px 0px" });
-        els.forEach(function (el) { io.observe(el); });
+        els.forEach(function (el) { io.observe(el); visibility.observe(el); });
 
         // 卡片宽度变化较大时（cover 的缩放随之变化，模糊半径会走样）重新烤
         var timer = null;
@@ -3269,6 +3335,9 @@ if(window.console && window.console.log){
         var title = head && head.querySelector(".title");
         if (title) title.insertAdjacentElement("afterend", remain);
 
+        // 前缀和让长章节的剩余字数计算与章长无关。
+        var sums = [0];
+        lens.forEach(function (len) { sums.push(sums[sums.length - 1] + len); });
         var LINE = 0.3, ticking = false, saveTimer = 0;
         function currentBlock() {
             var line = window.innerHeight * LINE, lo = 0, hi = blocks.length - 1;
@@ -3282,19 +3351,21 @@ if(window.console && window.console.log){
         function update() {
             ticking = false;
             var c = currentBlock();
-            // 本章剩余：当前块往后到下一个标题之前
-            var k = -1;
-            for (var j = 0; j < heads.length; j++) if (heads[j].at <= c.i) k = j;
-            if (c.top || k < 0) { remain.textContent = ""; }
-            else {
-                var end = k + 1 < heads.length ? heads[k + 1].at : blocks.length, rest = lens[c.i] * (1 - c.f);
-                for (var b = c.i + 1; b < end; b++) rest += lens[b];
-                var min = Math.ceil(rest / CPM);
-                remain.textContent = rest < 30 ? "本章将尽" : "本章约剩 " + min + " 分钟";
+            var a = article.getBoundingClientRect();
+            var lo = 0, hi = heads.length;
+            while (lo < hi) {
+                var mid = (lo + hi) >> 1;
+                if (heads[mid].at <= c.i) lo = mid + 1; else hi = mid;
             }
+            var label = "";
+            if (!c.top && lo) {
+                var end = lo < heads.length ? heads[lo].at : blocks.length;
+                var rest = lens[c.i] * (1 - c.f) + (sums[end] - sums[c.i + 1]);
+                label = rest < 30 ? "本章将尽" : "本章约剩 " + Math.ceil(rest / CPM) + " 分钟";
+            }
+            if (remain.textContent !== label) remain.textContent = label;
             // 读到过的最远处：逐帧跟着滚动连续经过的范围往前推（平滑滚动每帧只走几段，一路接得上；拖滚动条、刷新时恢复的滚动位置
             // 一下跳过去，接不上就不算），位置停稳 2 秒才记下；读到正文末尾记为全篇
-            var a = article.getBoundingClientRect();
             var reached = a.bottom <= window.innerHeight * 0.9 ? blocks.length : c.i;
             // 点了底部的「继续阅读」：那一次跳转是读者自己要接着读，算数
             if (reached > cand && (reached - Math.max(cand, 0) <= 30 || Date.now() < jumpOk)) cand = reached;

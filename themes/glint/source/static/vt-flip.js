@@ -56,8 +56,7 @@ window.vtFlip = (function () {
         return m ? linearFn(m[1]) : null;
     }
 
-    function find(pseudo) {
-        var list = document.getAnimations();
+    function find(pseudo, list) {
         for (var i = 0; i < list.length; i++) {
             var ef = list[i].effect;
             if (ef && ef.target === root && ef.pseudoElement === pseudo) return list[i];
@@ -101,9 +100,9 @@ window.vtFlip = (function () {
     function px(n) { return Math.round(n * 1000) / 1000; }
 
     // 准备一个组：读出起点、终点、缓动、时长等不变量，返回 build(终点矩形, 终点宽, 终点高) → 一组动画，读不到数据时返回 null
-    function prepare(name, spec) {
+    function prepare(name, spec, animations) {
         var gp = '::view-transition-group(' + name + ')';
-        var group = find(gp);
+        var group = find(gp, animations);
         if (!group) return null;
         var kf = group.effect.getKeyframes();
         var from = kf[0], to = kf[kf.length - 1];
@@ -119,7 +118,9 @@ window.vtFlip = (function () {
         var timing = group.effect.getTiming();
         var dur = +timing.duration;
         if (!(dur > 0)) return null;
-        var n = Math.max(12, Math.ceil(dur / 11));
+        // 预告页的组绕中心做分量插值，只有文字的纵向反缩放需要额外采样。
+        var direct = spec.direct;
+        var n = direct ? (spec.old || spec.new ? 32 : 1) : Math.max(12, Math.ceil(dur / 11));
         var opts = { duration: dur, delay: +timing.delay || 0, fill: 'both' };
         var eases = [];
         for (var i = 0; i <= n; i++) eases.push(ease(i / n));
@@ -139,7 +140,7 @@ window.vtFlip = (function () {
         var pp = '::view-transition-image-pair(' + name + ')';
         var pair = null, radii = null;
         if (spec.radius) {
-            pair = find(pp);
+            pair = find(pp, animations);
             var pt = pair && pair.effect.getTiming();
             var pe = pair && easing(pair.effect.getKeyframes()[0].easing);
             if (pair && pe && +pt.duration === dur && (+pt.delay || 0) === opts.delay) {
@@ -172,7 +173,12 @@ window.vtFlip = (function () {
             });
             var gox = gf[0] * W, goy = gf[1] * H;
             var lcx = W / 2 - gox, lcy = H / 2 - goy;   // 盒子中心相对变换原点
-            var list = [[gp, frames.map(function (b, i) {
+            // 将盒子中心移到原点再旋转、缩放，避免逐帧矩阵取整导致大幅放大时边缘抖动。
+            function pose(b) {
+                return { transform: 'translate(' + (b.x + b.w / 2 - gox) + 'px,' + (b.y + b.h / 2 - goy) +
+                    'px) rotate(' + b.r + 'rad) scale(' + b.sx + ',' + b.sy + ') translate(' + (-lcx) + 'px,' + (-lcy) + 'px)' };
+            }
+            var list = [[gp, direct ? [pose(frames[0]), pose(frames[n])] : frames.map(function (b, i) {
                 // 绕原点缩放、旋转，再平移到盒子中心落在 (b.x + b.w / 2, b.y + b.h / 2)；角度为 0 时即「左上角落到 (b.x, b.y)」
                 var cos = Math.cos(b.r), sin = Math.sin(b.r);
                 var ma = cos * b.sx, mb = sin * b.sx, mc = -sin * b.sy, md = cos * b.sy;
@@ -209,7 +215,7 @@ window.vtFlip = (function () {
                 })]);
             }
             return list.map(function (a) {
-                return root.animate(a[1], { duration: opts.duration, delay: opts.delay, fill: opts.fill, pseudoElement: a[0] });
+                return root.animate(a[1], { duration: opts.duration, delay: opts.delay, fill: opts.fill, easing: direct && a[0] === gp ? from.easing : 'linear', pseudoElement: a[0] });
             });
         }
 
@@ -219,10 +225,7 @@ window.vtFlip = (function () {
     // 换上：原有的组动画（及圆角动画）取消，换成新建的动画，与快照的动画同一刻创建、同步起跑
     // 不用 setKeyframes 原地改：合成动画在等合成线程启动的那几帧里，浏览器会沿用改之前取样的样式，
     // 组的盒子停在旧尺寸上，与已生效的快照动画错位
-    function flip(name, spec, done) {
-        var g = prepare(name, spec);
-        if (!g) return null;
-        done[name] = g;
+    function flip(spec, g) {
         var anims = g.build(g.Z, g.W, g.H);
         g.group.cancel();
         if (g.pair) g.pair.cancel();
@@ -318,17 +321,24 @@ window.vtFlip = (function () {
     return function (vt, specs) {
         if (!vt || !window.DOMMatrix || !document.getAnimations) return;
         vt.ready.then(function () {
-            var checks = [], done = {}, name;
+            var checks = [], groups = {}, name;
+            // 所有组先读完再写，避免取消前一个动画后又触发样式计算。
+            var animations = document.getAnimations();
+            for (name in specs) {
+                if (specs[name].follow) continue;
+                try { groups[name] = prepare(name, specs[name], animations); } catch (err) {}
+            }
             for (name in specs) {
                 if (specs[name].follow) continue;
                 try {
-                    var check = flip(name, specs[name], done);
+                    if (!groups[name]) continue;
+                    var check = flip(specs[name], groups[name]);
                     if (check) checks.push(check);
                 } catch (err) {}
             }
             for (name in specs) {
                 if (!specs[name].follow) continue;
-                try { follow(name, specs[name], done[specs[name].follow]); } catch (err) {}
+                try { follow(name, specs[name], groups[specs[name].follow]); } catch (err) {}
             }
             if (!checks.length) return;
             // 过渡期间每帧量一次带名元素的位置（只读布局，本就要排版），结束即停

@@ -185,6 +185,8 @@
                         Math.abs(q.h - innerHeight) < q.h * .3) p = q;
                 });
                 if (!p) return;
+                if (p.slot) p.url = sessionStorage.getItem(p.slot);
+                if (!p.url) return;
                 var st = document.createElement('style');
                 st.id = 'bg-prebake';
                 st.textContent = 'body{--page-bg-image:url("' + p.url + '")}';

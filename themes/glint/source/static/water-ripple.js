@@ -166,6 +166,7 @@
     // 水面读回：probe = { x, y, r }（CSS px，视口坐标）由外部设置；field 为最近一次读回的结果
     var probe = null;
     var field = null;      // { x0, y0, w, h, data }：格坐标（y 轴向上）下的一块 RGBA 浮点数据
+    var readCapacity = 0, readData = null;
     var readPbo = null, readSync = null, readRect = null;
 
     /* ── 初始化 ──────────────────────────────────────────── */
@@ -292,7 +293,7 @@
         if (!src) return;
         var img = new Image();
         img.onload = function () {
-            if (bgSrc === src) bgImg = img;
+            if (bgSrc === src) { bgImg = img; bgKey = ""; }
         };
         img.src = src;
     }
@@ -401,11 +402,12 @@
             gl.deleteSync(readSync);
             readSync = null;
             var rr = readRect;
-            var data = new Float32Array(rr.w * rr.h * 4);
+            var count = rr.w * rr.h * 4;
+            if (!readData || readData.length < count) readData = new Float32Array(count);
             gl.bindBuffer(gl.PIXEL_PACK_BUFFER, readPbo);
-            gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, data);
+            gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, readData, 0, count);
             gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-            field = { x0: rr.x, y0: rr.y, w: rr.w, h: rr.h, data: data };
+            field = { x0: rr.x, y0: rr.y, w: rr.w, h: rr.h, data: readData };
         }
         if (!probe) return;
         var cx = vw / simW, cy = vh / simH;
@@ -417,7 +419,12 @@
         readRect = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
         if (!readPbo) readPbo = gl.createBuffer();
         gl.bindBuffer(gl.PIXEL_PACK_BUFFER, readPbo);
-        gl.bufferData(gl.PIXEL_PACK_BUFFER, readRect.w * readRect.h * 16, gl.STREAM_READ);
+        // 上次读回已经完成，探针变大时才扩容。
+        var bytes = readRect.w * readRect.h * 16;
+        if (bytes > readCapacity) {
+            gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes, gl.STREAM_READ);
+            readCapacity = bytes;
+        }
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, state[cur].fbo);
         gl.readPixels(x0, y0, readRect.w, readRect.h, gl.RGBA, gl.FLOAT, 0);
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
@@ -456,6 +463,8 @@
             stop();
             return;
         }
+        // 高刷屏两次物理步之间可能有多帧。新笔划仍在下一帧立即绘制。
+        var changed = !visible || !bgKey || pendingDrops.length > 0;
         if (!bgKey) syncBackground(); // 波动中切换了主题/背景
         while (pendingDrops.length) applyDrop(pendingDrops.shift());
 
@@ -463,11 +472,12 @@
         acc += Math.min(now - lastTime, 67);
         lastTime = now;
         while (acc >= 1000 / 60) {
+            changed = true;
             for (var i = 0; i < CFG.stepsPerTick; i++) stepSim();
             acc -= 1000 / 60;
         }
 
-        draw();
+        if (changed) draw();
         readField();
         if (!visible) {
             visible = true;

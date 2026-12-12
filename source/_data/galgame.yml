@@ -3,11 +3,11 @@
 # 键是 Bangumi 条目号（bgm.tv/subject/<号>）；四项填齐才算总评，没填的显示「—」
 # 新在 Bangumi 上打了分的游戏，构建后自动出现在榜上，再到这里补一条即可
 
-# 总评 = 文本 × 75% + 视觉 × 10% + 游戏性 × 10% + 听觉 × 5%
+# 总评 = 文本 × 70% + 视觉 × 15% + 游戏性 × 5% + 听觉 × 10%
 weights:
-  text: 0.75
+  text: 0.70
   visual: 0.15
-  audio: 0.05
+  audio: 0.10
   gameplay: 0.05
 
 # 不纳入榜单的作品（Bangumi 上照样打着分，这里不显示）
@@ -18,66 +18,71 @@ exclude:
 scores:
   1126:     # 时空轮回 Ever17
     text: 9.8
-    visual: 7.1
+    visual: 6.5
     audio: 7.6
-    gameplay: 6.1
+    gameplay: 5.1
   4022:     # Rewrite
     text: 9.9
-    visual: 8.3
+    visual: 7.8
     audio: 10
-    gameplay: 7.5
+    gameplay: 6.5
   259061:   # 美好的每一天 ～不连续的存在～
     text: 9.2
-    visual: 9.0
+    visual: 8.1
     audio: 9.9
-    gameplay: 6.0
+    gameplay: 5.0
   200763:   # 夏日口袋 Summer Pockets
     text: 8.5
-    visual: 9.8
+    visual: 9.1
     audio: 9.8
-    gameplay: 8.1
+    gameplay: 7.1
   2720:     # 交错†频道 CROSS†CHANNEL
     text: 8.7
-    visual: 7.1
+    visual: 6.5
     audio: 7.4
-    gameplay: 5.5
+    gameplay: 4.5
   304421:   # 星空列车与白的旅行
     text: 7.6
-    visual: 7.6
+    visual: 7.0
     audio: 7.5
-    gameplay: 6.5
+    gameplay: 5.5
   13:       # CLANNAD
     text: 8.8
-    visual: 6.8
+    visual: 6.3
     audio: 8.4
-    gameplay: 7.4
+    gameplay: 6.4
   297264:   # 亚托莉 -我挚爱的时光-
     text: 7.1
-    visual: 9.3
+    visual: 8.5
     audio: 8.8
-    gameplay: 6.5
+    gameplay: 5.5
   228086:   # 心跳文学部！
     text: 6.7
-    visual: 7.8
+    visual: 6.9
     audio: 8.1
-    gameplay: 8.5
+    gameplay: 7.5
   1167:     # 水仙 narcissu
     text: 7.7
-    visual: 6.0
+    visual: 5.6
     audio: 7.9
-    gameplay: 5.0
+    gameplay: 4.0
   448682:   # 饿殍：明末千里行
     text: 6.8
-    visual: 7.8
+    visual: 7.1
     audio: 7.2
-    gameplay: 6.5
+    gameplay: 5.5
   851:      # 沙耶之歌
     text: 6.6
-    visual: 7.3
+    visual: 6.4
     audio: 6.2
-    gameplay: 5.1
+    gameplay: 4.1
   1122:     # MOON.
     text: 5.9
-    visual: 5.5
+    visual: 4.9
     audio: 6.8
-    gameplay: 5.5
+    gameplay: 4.5
+  146598:   # 十三机兵防卫圈
+    text: 8.8
+    visual: 10.0
+    audio: 9.8
+    gameplay: 9.9
