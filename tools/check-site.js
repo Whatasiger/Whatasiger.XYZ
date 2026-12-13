@@ -3,14 +3,12 @@
 #   1. 站内链接：public/ 下各页href / src 指向的站内文件都要存在 —— 有缺失即失败（退出码 1）
 #   2. 页面体积：单页 HTML 超过 HTML_BUDGET 给出提醒（长篇小说本身就大，只提醒不失败）
 #   3. 图片格式：public/images 下除 ALLOW_RASTER 以外都应是 webp —— 只提醒
-#   4. 一叶关卡：node tools/yiye-solve.js 每关都要能解（求解器输出「抵达 ×」即失败）；--skip-yiye 跳过
 ---- */
 
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.find((a) => !a.startsWith('--')) || 'public');
@@ -76,18 +74,6 @@ if (broken.length) {
   console.error('[check] 站内链接缺失 ' + uniq.length + ' 处：\n  ' + uniq.slice(0, 80).join('\n  ') + (uniq.length > 80 ? '\n  …' : ''));
 } else {
   console.log('[check] 站内链接全部有效');
-}
-
-if (args.indexOf('--skip-yiye') === -1) {
-  try {
-    const out = execFileSync(process.execPath, [path.join(__dirname, 'yiye-solve.js')], { encoding: 'utf8', timeout: 15 * 60 * 1000 });
-    const bad = out.split('\n').filter((l) => /抵达 ×/.test(l));
-    if (bad.length) { failed = true; console.error('[check] 一叶有关卡无解：\n  ' + bad.join('\n  ')); }
-    else console.log('[check] 一叶关卡全部可解（' + out.trim().split('\n').length + ' 关）');
-  } catch (e) {
-    failed = true;
-    console.error('[check] 一叶求解器运行失败：' + e.message);
-  }
 }
 
 process.exit(failed ? 1 : 0);

@@ -3,6 +3,9 @@
 // 站内的独立小玩意放在 source/gizmo/<名字>/ 下（_config.yml 的 skip_render 让它们原样输出，不套主题）
 var gizmos = (site.data && Array.isArray(site.data.gizmo)) ? site.data.gizmo : [];
 %>
+<% if (gizmos.some(function(g) { return g.style === 'baihua'; })) { %>
+<link rel="stylesheet" href="<%= url_for('/gizmo/baihua/fonts.css') %>">
+<% } %>
 <main>
     <div class="wrap min">
         <section class="gizmo-head">
@@ -22,18 +25,19 @@ var gizmos = (site.data && Array.isArray(site.data.gizmo)) ? site.data.gizmo : [
             <% if (gizmos.length) { %>
                 <% gizmos.forEach(function (g) { %>
                     <% var external = /^https?:\/\//.test(g.link || ""); %>
-                    <a class="gizmo-card" href="<%- external ? g.link : url_for(g.link || '/gizmo/') %>"<% if (external) { %> target="_blank" rel="noopener"<% } %>>
-                        <span class="gizmo-card-icon" aria-hidden="true"><i class="fa fa-<%= g.icon || 'cube' %>"></i></span>
+                    <a class="gizmo-card<%= g.cover ? ' has-cover' : '' %>" data-style="<%= g.style || '' %>" href="<%= external ? g.link : url_for(g.link || '/gizmo/') %>"<% if (external) { %> target="_blank" rel="noopener"<% } %>>
+                        <% if (g.cover) { %><img class="gizmo-cover" src="<%= url_for(g.cover) %>" alt=""><% } %>
                         <span class="gizmo-card-text">
+                            <span class="gizmo-card-meta">
+                                <% if (g.icon || !g.cover) { %><i aria-hidden="true" class="fa fa-<%= g.icon || 'cube' %>"></i><% } %>
+                                <% if (g.status) { %><span class="gizmo-status"><%= g.status %></span><% } %>
+                                <% if (g.type) { %><span><%= g.type %></span><% } %>
+                                <% if (g.date) { %><time datetime="<%= date(g.date, 'YYYY-MM-DD') %>"><%= date(g.date, "YYYY.MM.DD") %></time><% } %>
+                            </span>
                             <span class="gizmo-card-name"><%= g.name %></span>
-                            <% if (g.desc) { %><span class="gizmo-card-desc"><%= g.desc %></span><% } %>
+                            <% if (g.desc) { %><span class="gizmo-card-desc"><% g.desc.split(/(?<=。)/).forEach(function (sentence) { %><span><%= sentence %></span><% }) %></span><% } %>
+                            <span class="gizmo-action"><%= g.action || (external ? '在新窗口打开' : '打开') %><span aria-hidden="true"><%= external ? '↗' : '→' %></span></span>
                         </span>
-                        <% if (g.type || g.date) { %>
-                        <span class="gizmo-card-meta">
-                            <% if (g.type) { %><span class="gizmo-card-type"><%= g.type %></span><% } %>
-                            <% if (g.date) { %><time><%= date(g.date, "YYYY-MM-DD") %></time><% } %>
-                        </span>
-                        <% } %>
                     </a>
                 <% }) %>
             <% } else { %>

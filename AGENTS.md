@@ -41,14 +41,13 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - **图标**：Font Awesome 4.7 不外链，由 `tools/fa-subset.py` 扫描用到的图标（模板 / 脚本 / md / yml 的 `fa-xxx`、`menu_icons`、gizmo.yml 的 icon、glint.css 的 `content: "\fxxx"`）切子集内联在 `static/fa/fa.css`（原版字体在 `tools/fa-src/`），**新增图标后重跑**，否则显示空白
 - **顶栏字体 `Glint UI`**（`_partial/ui-font.ejs`）：顶栏 / 导航改字（含版本名）后跑 `py -3.9 tools/ui-font.py [追加的字]`（走 Google Fonts；loli.net 镜像对 text= 子集返回 EOT，不能用）
 - **CW 标题字体 `CW Title`**（`_partial/cw-title-font.ejs`）、**预告手写字 `CW Soon`**（`_partial/soon-font.ejs`）同为子集，改字须重取
-- **一叶**：改关卡后跑 `node tools/yiye-solve.js` 检验可解并参考 par（求解器只模拟「停稳再点」，步数是上界）；改 `game.js` / `sim.js` 后把 `index.html` 里的 `?v=` 加一
 
 ## 通用前端约定（Glint）
 - 样式在 `themes/glint/source/static/glint.css`，按「0 变量 / 1 夜间 / 2 页眉 / … / 8 白天配色」分节，中文行尾注释
 - 引用主题 CSS / JS 一律 `<%- asset_url('static/xxx.js') %>`（带内容哈希 `?v=`），不要写死路径或用 `css()` / `js()`；CW 的 cw.css / cw.js 同样
 - 大段脚本不要内联进每页 HTML，做成 `static/` 外链；只把首帧前必须执行的少量逻辑内联
 - **主题色**：用第 0 节色阶 `--tc-ice / pale / light / glow / soft / main / dim / deep / ink / warm / warm-deep`，半透明写 `color-mix(in srgb, var(--tc-x) N%, transparent)`，**不要写死蓝色 hex / rgba**。其他主题由 `html[data-accent]` 换 `--tc-h`（OKLCH 只换色相）；新增主题色要同时改第 0 节与 `header.ejs` 的 `accents`。CW 页面不加载 glint.css
-- **日夜**：`body.dark-theme` 为夜间。只改白天写 `body:not(.dark-theme) …` 集中在第 8 节，夜间用 `.dark-theme …`。首帧判断在 `header.ejs`：本次浏览点过日月按钮（sessionStorage `theme-pick`）就照它，否则按设置 `themeMode`（`dark` 默认 / `light` / `auto` 跟随系统）；结果写 sessionStorage `theme`（一叶等独立页面读它）并改 `<meta name="theme-color">`。glint.js `setDark()` 切换、`night()` 是日月按钮（写 `theme-pick`），改模式时清掉 `theme-pick`
+- **日夜**：`body.dark-theme` 为夜间。只改白天写 `body:not(.dark-theme) …` 集中在第 8 节，夜间用 `.dark-theme …`。首帧判断在 `header.ejs`：本次浏览点过日月按钮（sessionStorage `theme-pick`）就照它，否则按设置 `themeMode`（`dark` 默认 / `light` / `auto` 跟随系统）；结果写 sessionStorage `theme`并改 `<meta name="theme-color">`。glint.js `setDark()` 切换、`night()` 是日月按钮（写 `theme-pick`），改模式时清掉 `theme-pick`
 - **毛玻璃**：
   - 浮层卡片共用 `--glass-*`（squircle 圆角，展开 `--ease-spring`、收起 `--ease-exit`），新增浮层沿用
   - 带 backdrop-filter 的元素不能嵌套（所以浮层放在 `<header>` 外）；祖先透明度 < 1 时其中的毛玻璃失效，入场动画挂在玻璃元素自身
@@ -94,7 +93,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - 文章卡片结构：`.post-card-shadow`（投影）、`.post-card-bg > .post-card-zoom > .post-card-img ×3`（原图 / 轻模糊 / 重模糊，由 glint.js `setupCardBlur()` 烤图）、`.post-card-light`（细边与悬停高光，光斑只平移不缩放，不要加小而亮的光芯）；卡片本身不裁切。倾斜由 `setupCardFloat()` 写内联 transform（透视须与 CSS 一致）。前两张卡片封面直接内联，其余写 `data-bg-style` 进视口附近才写上
 - 首页内容 `user-select: none`、链接图片不可拖动（划水面用）
 - 水波纹 `static/water-ripple.js`（WebGL2）：静水时须与 CSS 背景一致，改背景层叠方式要同步这里；尺寸按画布 / `body:before` 实际大小量，**不要用 `innerWidth / innerHeight`**（含 scrollbar-gutter）；物理网格按 CSS px 定格宽（`minCell`）；`stiffness` 必须 < 2，物理通道用 texelFetch 取格并钳位（否则个别手机 GPU 发散成满屏泛白）；触摸参数 `TOUCH_SLOP / TOUCH_HOLD`
-- Gizmo 叶片 `.gizmo-leaf`（`static/gizmo-leaf.js`，图形 `_partial/gizmo-leaf-svg.ejs`，与 Gizmo 页 `.gizmo-emblem`、一叶的叶子共用同一路径）：仅导航横排时显示，借 `window.waterRipple` 激发 / 采样水面，参数在 CFG
+- Gizmo 叶片 `.gizmo-leaf`（`static/gizmo-leaf.js`，图形 `_partial/gizmo-leaf-svg.ejs`，与 Gizmo 页 `.gizmo-emblem`共用同一路径）：仅导航横排时显示，借 `window.waterRipple` 激发 / 采样水面，参数在 CFG
 - 首页沉浸：glint.js `setupHomeZen()` 挂 `html.home-zen`，sessionStorage `glint-home-zen`；样式「首页沉浸」
 - TO DO 抽屉（`_partial/todo-sidebar.ejs` + `static/todo-sidebar.js`）：只位移外层 `.todo-drawer`；条目按 `--i` 依次浮现（模板与脚本都要写）；封面 `data-src` 首次展开才加载；收起时 `inert`；设置关掉时不请求 Bangumi
 - 周榜：`/todo.json`（周榜 + 历史榜，「关于我」也读）构建时生成，`.github/workflows/todo.yml` 每天北京时间 06:30 不重建、只替换线上 `/todo.json`（`tools/todo-refresh.js`；榜单没变不提交，抓取失败则运行失败、线上留旧榜；同样要 `DEPLOY_TOKEN`），抓取逻辑 `tools/todo-fetch.js` 与 `scripts/todo-sidebar.js` 共用；页面读到更新的 `fetchedAt` 才换上，本地 deploy 覆盖线上那份无妨
@@ -131,7 +130,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - **站内搜索**（glint.js `local_search`）：索引 `scripts/search-index.js` → `/search.json`，首次聚焦才下载
 - **归档 / 标签页**（`layout/archive.ejs`，「归档时间线」，配色 `--arc-*`）：不分页（`_config.yml` 的 `archive_generator` / `tag_generator` per_page: 0）
 - **写作统计** `/stats/`（layout `stats`，「写作统计」）：构建时统计，CW 字数来自 `cw_stats()`
-- **Gizmo** `/gizmo/`（layout `gizmo`，篇目 `source/_data/gizmo.yml`，加东西只改数据）：独立小玩意放 `source/gizmo/<名字>/`，`skip_render` 原样输出；自包含、相对路径（返回写 `../`）。示范《一叶》`source/gizmo/yiye/`：`sim.js` 纯物理（无 DOM、确定性）、`game.js` 画面输入、进度 localStorage `whatasiger_gizmo_yiye`，首帧读博客主题色与 sessionStorage `theme`
+- **Gizmo** `/gizmo/`（layout `gizmo`，篇目 `source/_data/gizmo.yml`，加东西只改数据）：独立小玩意放 `source/gizmo/<名字>/`，`skip_render` 原样输出；自包含、相对路径（返回写 `../`）。《白花》入口和企划页共用字体子集，改中文后用辰宇落雁体和霞鹜文楷原字库重跑 `tools/baihua-font.py`。
 - **订阅源**：`scripts/feed-stylesheet.js` 给 `atom.xml` / `rss2.xml` / `carrier_wave/atom.xml` 插入 `/feed.xsl`（`source/feed.xsl`，XSLT 1.0）
 - **关于我**（`source/about-me/index.md`）：动画 / AVG 评分榜 / 音乐 / 阅读 / 写作五块是 `scripts/about-me.js` 的标签插件（`{% about_anime %}` 等）；正文里只留占位，套模板时（after_render:html）才生成卡片，**不要改回在标签里直接输出**（正文渲染有缓存，改数据后页面不更新），样式 glint.css「关于我」、脚本 `static/about-me.js`（page.ejs / post.ejs 见到占位才引入）。数据：Bangumi 看过 9 分以上 / 玩过打分的游戏 / 网易云历史榜与 TO DO 同一次抓取（todo-cache.json）；AVG 四维自评在 `source/_data/galgame.yml`、动画分数在 `source/_data/动画评分表.md` 的表格里（按百分制填，`anime-scores.yml` 的 `scale: 100`，榜上换算成十分制；`tools/score-table.js` 按表头认列；权重 / 排除也在 `anime-scores.yml`；Bangumi 新打分的作品跑 `node tools/anime-scores-sync.js` 追加到表尾，只追加不改已有行）；本机评分编辑器 `npm run scores`（`tools/score-editor/`，http://127.0.0.1:4100/，界面直接用 glint.css 的榜单类名，改动画榜结构须同步 `editor.js`）（动画榜在文章《动画评分榜》里（`hideIndex`，不上首页），`{% about_anime_rank %}`，入口只在「关于我」动画块底部，自动链过去）（按 Bangumi 条目号，作品列表自动取「玩过」里打了分的）；书目在 `source/_data/books.yml`，**新增书目须把豆瓣封面下载转 webp 放 `source/images/webp/books/<id>.webp`**（豆瓣防盗链）。网易云播放次数须配 `NETEASE_COOKIE`（本机 `.env` 或 CI secret），否则显示相对热度
 - **评论**：`static/comments.js`（defer，接近视口才加载 Twikoo，`vtSettled` 之后）

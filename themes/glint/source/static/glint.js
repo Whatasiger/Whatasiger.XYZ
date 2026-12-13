@@ -1662,7 +1662,7 @@ var Glint = function (config) {
     // 日夜切换：支持视图过渡时，新的配色从日月按钮处以圆形向外扩散铺满整屏（clip-path 动画挂在 ::view-transition-new(root) 上，
     // 缓动先快后缓）；不支持或要求减少动效时直接切换。记忆仍在 sessionStorage（header.ejs 首帧前读取）
     // 切到日 / 夜：支持视图过渡时，新配色从日月按钮处以圆形扩散铺满整屏（clip-path 挂在 ::view-transition-new(root) 上）；
-    // 不支持或要求减少动效时直接切换。结果写回 sessionStorage theme（一叶等页面读它），手机地址栏颜色跟着换
+    // 不支持或要求减少动效时直接切换。结果写回 sessionStorage theme，手机地址栏颜色跟着换
     function setDark(dark) {
         if (body.classList.contains("dark-theme") === dark) return;
         var btn = ks.select(".light-btn");

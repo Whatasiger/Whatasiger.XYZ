@@ -99,7 +99,7 @@
 
         // 2. 瞬间敲定日夜模式：本次浏览中点过日月按钮（sessionStorage theme-pick）就照它；否则按设置里的「日夜」
         //    （whatasiger_reader_settings.themeMode：dark 夜间，默认 / light 白天 / auto 跟随系统）。
-        //    结果仍写回 sessionStorage theme，一叶等独立页面照旧读它；手机地址栏颜色（theme-color）跟着换
+        //    结果仍写回 sessionStorage theme；手机地址栏颜色（theme-color）跟着换
         try {
             var themeMode = (savedSettings && savedSettings.themeMode) || "dark";
             var themePick = sessionStorage.getItem("theme-pick");

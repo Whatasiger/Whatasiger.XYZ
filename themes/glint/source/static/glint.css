@@ -5483,55 +5483,143 @@ html.gizmo-from-leaf .gizmo-head > :not(.gizmo-emblem), html.gizmo-from-leaf .gi
     margin: 0 auto .5em;
     rotate: -12deg;
 }
-.gizmo-head h2 { margin: 0; font-size: 2em; letter-spacing: .08em; }
-.gizmo-head p { margin: .4em 0 0; font-size: .92em; letter-spacing: .1em; opacity: .65; }
+.gizmo-head h2 { margin: 0; font-size: 2.35em; letter-spacing: .06em; }
+.gizmo-head p { margin: .35em 0 0; font-size: .92em; letter-spacing: .1em; }
+.dark-theme .gizmo-head { color: white; text-shadow: 0 1px 9px rgba(0,0,0,.6); }
 .gizmo-intro { margin-bottom: 1.5em; }
-.gizmo-page footer .sub-footer:before { display: none; } /* 上方没有卡片，分隔线也不要了 */
-
+.gizmo-page footer .sub-footer:before { display: none; }
+.gizmo-page { min-height: 100svh; display: flex; flex-direction: column; }
+.gizmo-page main { margin-block: auto; width: 100%; }
 .gizmo-shelf {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
-    gap: 1em;
-    margin-bottom: 3em;
+    grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));
+    gap: 1.4em;
+    margin: 0 auto 2em;
+    max-width: 58em;
+    container-type: inline-size;
     animation: fade-in-top .4s .12s backwards;
 }
 .gizmo-card {
-    display: flex;
-    flex-direction: column;
-    gap: .8em;
-    padding: 1.1em 1.2em;
-    border-radius: 18px;
-    corner-shape: squircle;
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
     color: inherit;
     text-decoration: none;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    backdrop-filter: var(--glass-filter);
-    -webkit-backdrop-filter: var(--glass-filter);
-    transition: translate .35s var(--ease-spring), border-color .25s;
+    transition: transform .35s var(--ease-spring);
 }
-@media (hover: hover) {
-    .gizmo-card:hover { translate: 0 -3px; border-color: color-mix(in srgb, var(--tc-soft) 45%, transparent); }
+.gizmo-card:hover { color: inherit; }
+.gizmo-card.has-cover {
+    grid-column: 1 / -1;
+    background: #faf9f9;
+    color: #242126;
+    min-height: 42cqi;
 }
-.gizmo-card-icon {
-    display: grid;
-    place-items: center;
-    width: 2.4em;
-    height: 2.4em;
-    border-radius: 12px;
-    color: var(--tc-soft);
-    background: color-mix(in srgb, var(--tc-soft) 14%, transparent);
+.gizmo-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 55%;
 }
-.gizmo-card-text { display: flex; flex-direction: column; gap: .3em; min-width: 0; }
-.gizmo-card-name { font-weight: 600; font-size: 1.05em; }
-.gizmo-card-desc { font-size: .88em; line-height: 1.5; opacity: .75; }
-.gizmo-card-meta { display: flex; align-items: center; gap: .6em; margin-top: auto; font-size: .75em; opacity: .7; }
-.gizmo-card-type {
-    padding: .1em .6em;
-    border-radius: 999px;
-    color: var(--tc-soft);
-    background: color-mix(in srgb, var(--tc-soft) 12%, transparent);
+.dark-theme .gizmo-cover { filter: none; }
+.gizmo-status {
+    color: #843339;
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+}
+.gizmo-status::before {
+    content: "";
+    width: .45em;
+    height: .45em;
+    border-radius: 50%;
+    background: currentColor;
+}
+.gizmo-status:not(:last-child)::after {
+    content: "";
+    height: .9em;
+    border-right: 1px solid #bab6b6;
+    margin-left: .2em;
+}
+.gizmo-card-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75em;
+    height: 100%;
+    padding: 2em;
+    overflow-wrap: anywhere;
+}
+.has-cover .gizmo-card-text { padding: 6% 7%; width: 55%; gap: 1.1em; }
+.gizmo-card-meta { display: flex; align-items: center; gap: .65em; font-size: .82em; letter-spacing: .08em; }
+.gizmo-card-meta time { opacity: .76; font-variant-numeric: tabular-nums; }
+.gizmo-card-meta time::before { content: "·"; margin-right: .65em; }
+.gizmo-card-meta i { color: var(--tc-soft); }
+.gizmo-card-name { font-size: 1.6em; font-weight: 600; }
+.has-cover .gizmo-card-name { font: 500 clamp(3em, 7.8cqi, 5em)/1.25 "Songti SC", SimSun, serif; letter-spacing: .16em; }
+.gizmo-card-desc { line-height: 1.85; opacity: .9; font-size: .96em; text-wrap: balance; margin-bottom: .8em; }
+.has-cover .gizmo-card-desc { letter-spacing: .09em; font-size: .88em; }
+.has-cover .gizmo-action { background: #28262a; color: white; font-weight: 400; letter-spacing: .09em; }
+.gizmo-card[data-style="baihua"] .gizmo-card-text {
+    font: 400 1.05rem/1.5 "Baihua Text", KaiTi, serif;
+    justify-content: center;
+    gap: 1em;
+}
+.gizmo-card[data-style="baihua"] .gizmo-card-name {
+    font: 400 clamp(4.6rem, 12cqi, 7.5rem)/1.05 "Baihua Ink", STXingkai, cursive;
+    transform: rotate(-6deg);
+    letter-spacing: .12em;
+}
+.gizmo-card[data-style="baihua"] .gizmo-action { margin-top: 0; }
+.gizmo-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.3em;
+    margin-top: auto;
+    padding: .75em 1.45em;
+    border-radius: 2em;
+    background: var(--tc-ice);
+    color: var(--tc-ink);
+    font-size: .9em;
+    font-weight: 600;
+}
+.gizmo-action span { font-size: 1.35em; line-height: 1; transition: transform .3s ease; }
+.gizmo-card:focus-visible { outline: 3px solid var(--tc-soft); outline-offset: 4px; }
+@container (max-width: 660px) {
+    .gizmo-cover { position: static; display: block; height: auto; aspect-ratio: 16 / 9; mask-image: linear-gradient(black 82%, transparent); }
+    .has-cover .gizmo-card-text { margin-top: -4cqi; width: auto; height: auto; padding: 0 6% 7%; gap: .65em; }
+    .has-cover .gizmo-action { position: absolute; right: 6%; top: 2.2em; gap: .65em; padding-inline: 1.1em; }
+    .has-cover .gizmo-card-desc { margin: 0; }
+}
+@container (max-width: 310px) {
+    .has-cover .gizmo-action { position: static; }
+}
+@media (min-width: 801px) and (max-height: 780px) {
+    .gizmo-page .gizmo-head { margin-bottom: 1em; }
+    .gizmo-page .gizmo-emblem { width: 80px; height: 50px; margin-bottom: .2em; }
+    .gizmo-page .gizmo-shelf { margin-bottom: .5em; }
+}
+@media (max-width: 660px) {
+    .gizmo-head { margin: 0 0 1.35em; }
+    .gizmo-emblem { width: 80px; height: 50px; margin-bottom: .2em; }
+    .gizmo-head h2 { font-size: 1.85em; }
+    .gizmo-head p { font-size: .83em; }
+    .gizmo-shelf { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gizmo-cover { transition: transform 1.8s ease; }
+    .gizmo-card:active { transform: scale(.985); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gizmo-card:hover:not(:active) { transform: translateY(-4px); }
+    .gizmo-card:hover .gizmo-cover { transform: scale(1.035); }
+    .gizmo-card:hover .gizmo-action span { transform: translateX(4px); }
 }
 .gizmo-empty {
     grid-column: 1 / -1;
@@ -7724,8 +7812,7 @@ body:not(.dark-theme) .gizmo-leaf, body:not(.dark-theme) .gizmo-emblem {
     --leaf-shadow: rgba(60, 40, 20, 0.28);
 }
 body:not(.dark-theme) .gizmo-leaf-tag { color: #fff; background: color-mix(in srgb, var(--tc-deep) 88%, transparent); }
-body:not(.dark-theme) .gizmo-card-icon,
-body:not(.dark-theme) .gizmo-card-type { color: var(--blue); }
+body:not(.dark-theme) .gizmo-card:not(.has-cover) .gizmo-card-meta i { color: var(--blue); }
 
 /* 白天模式归档时间线：暖白玻璃（同首页博主卡片），强调色取落日橙 */
 body:not(.dark-theme) .archive-main {

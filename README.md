@@ -8,7 +8,7 @@
 
 - **文章**：小说、随笔、日记与评析，按标签归类
 - **CARRiER WAVE.**：短篇辑，有自己独立的目录页与阅读页（[/carrier_wave/](https://whatasiger.xyz/carrier_wave/)）
-- **Gizmo**：小玩意陈列页（[/gizmo/](https://whatasiger.xyz/gizmo/)），其中有小游戏《一叶》
+- **Gizmo**：小玩意陈列页（[/gizmo/](https://whatasiger.xyz/gizmo/)），其中有互动小说企划《白花》
 
 ## 目录结构
 
