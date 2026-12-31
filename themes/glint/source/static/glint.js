@@ -1322,6 +1322,41 @@ var Glint = function (config) {
         }
     }
 
+    // 首页分页：只有数字参与吸附，换行时保留普通链接操作
+    function setupPageSlider() {
+        const box = document.querySelector(".page-navigator");
+        if (!box || !window.glintDragPick) return;
+        const pages = Array.from(box.querySelectorAll(".page-number"));
+        const current = box.querySelector(".current");
+        if (!current || pages.length < 2) return;
+        current.setAttribute("aria-current", "page");
+        const first = pages[0], last = pages[pages.length - 1];
+        const center = el => {
+            const r = el.getBoundingClientRect();
+            return r.left + r.width / 2;
+        };
+        function reset() {
+            box.style.removeProperty("--drag-x");
+            pages.forEach(el => el.classList.remove("is-drag-target"));
+        }
+        window.glintDragPick(box, {
+            items: () => pages,
+            enabled: () => first.offsetTop === last.offsetTop,
+            move(x, target) {
+                const pos = Math.max(center(first), Math.min(center(last), x));
+                box.style.setProperty("--drag-x", (pos - center(current)) + "px");
+                pages.forEach(el => el.classList.toggle("is-drag-target", el === target));
+            },
+            end(target) {
+                reset();
+                if (!target || target === current) return;
+                box.style.setProperty("--drag-x", (center(target) - center(current)) + "px");
+                target.click();
+            }
+        });
+        window.addEventListener("pageshow", reset);
+    }
+
     // 首页沉浸：中央卡片（博主卡、文章卡片、分页）与 Gizmo 叶片淡出，只留背景、TODO 与右上角两枚胶囊；
     // 淡出后再挂 home-zen-done 把 main 收成一屏高，底栏落在屏幕底边外，一下滑就露出来（glint.css「首页沉浸」）
     // 入口：右上角 .bg-dock 下半的按钮，导航收起时是导航卡片里的 .head-menu-zen；本次浏览中记住（sessionStorage，首帧见 index.ejs）
@@ -1417,6 +1452,7 @@ var Glint = function (config) {
         setupSettingsPanel();
         setupFancySliders();
         setupBgSwitch();
+        setupPageSlider();
         setupHomeZen();
     };
 
@@ -1725,29 +1761,17 @@ var Glint = function (config) {
         const wrap = ks.select(".wrap");
         const headings = content.querySelectorAll("h1:not(.footnotes *), h2:not(.footnotes *), h3:not(.footnotes *), h4:not(.footnotes *), h5:not(.footnotes *), h6:not(.footnotes *)");
 
-        // has-trees 一般已由 layout.ejs 在服务端挂上（首帧即是最终版面），这里以实际标题为准
-        if (headings.length === 0) {
+        // 与 layout.ejs 一致，只有 H1–H3 能开启目录，子标题仍按原层级收录
+        let firstLevel = 7;
+        for (const heading of headings) {
+            firstLevel = Math.min(firstLevel, Number(heading.tagName[1]));
+        }
+        if (firstLevel > 3) {
             body.classList.remove("has-trees");
             return;
         }
 
         body.classList.add("has-trees");
-
-        // 计算数量，得出最高层级
-        const levelCount = { h1: 0, h2: 0, h3: 0, h4: 0, h5: 0, h6: 0 };
-
-        headings.forEach((el) => {
-            const tagName = el.tagName.toLowerCase();
-            levelCount[tagName]++;
-        });
-
-        let firstLevel = 1;
-        if (levelCount.h1 === 0 && levelCount.h2 > 0) {
-            firstLevel = 2;
-        }
-        else if (levelCount.h1 === 0 && levelCount.h2 === 0 && levelCount.h3 > 0) {
-            firstLevel = 3;
-        }
 
         // 目录卡片：固定的标题栏 + 单独滚动的列表（标题栏不随列表滚走）
         const trees = ks.create("section", {
@@ -2777,7 +2801,8 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
     var index = -1, src = null;             // 当前图片序号与它在正文里的那张
     var W = 0, H = 0;                       // 复位（适配屏幕）时的显示尺寸
     var X = 0, Y = 0, S = 1;                // 当前位置（左上角，屏幕坐标）与缩放倍数（相对复位尺寸）
-    var anim = null, turn = 0;
+    var anim = null, peer = null, sliding = false, queued = 0;
+    var neighbors = new Map();
 
     function build() {
         lb = document.createElement("div");
@@ -2810,18 +2835,34 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
         var h = im.naturalHeight || +im.getAttribute("height") || im.height || 1;
         return { w: w, h: h };
     }
-    function fit(im) {
+    function fitted(im) {
         var n = naturalSize(im);
         var maxW = vw() * 0.92, maxH = vh() * 0.84;
         var k = Math.min(maxW / n.w, maxH / n.h, 2);      // 小图最多放大到两倍，免得糊
-        W = Math.round(n.w * k);
-        H = Math.round(n.h * k);
+        return { w: Math.round(n.w * k), h: Math.round(n.h * k) };
+    }
+    function fit(im) {
+        var size = fitted(im);
+        W = size.w;
+        H = size.h;
         view.style.width = W + "px";
         view.style.height = H + "px";
     }
     function home() { return { x: (vw() - W) / 2, y: (vh() - H) / 2, s: 1 }; }
     function apply() { view.style.transform = "translate(" + X + "px, " + Y + "px) scale(" + S + ")"; }
-    function stop() { if (anim) { anim.cancel(); anim = null; } }
+    function clearPeer() {
+        if (peer) {
+            peer.image.getAnimations().forEach(function (a) { a.cancel(); });
+            peer.image.remove();
+            peer = null;
+        }
+    }
+    function stop() {
+        if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
+        clearPeer();
+        sliding = false;
+        queued = 0;
+    }
     // 从当前状态动画到 (x, y, s)；结束后把终点写回内联样式
     function animateTo(x, y, s, dur, easing, done) {
         stop();
@@ -2860,6 +2901,7 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
         src = imgs[i];
         view.src = src.currentSrc || src.getAttribute("src");
         fit(src);
+        preloadNeighbors();
         updateBar();
         document.body.appendChild(lb);
         root.classList.add("lb-open");
@@ -2878,7 +2920,8 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
 
     function close() {
         if (!lb || !lb.classList.contains("open")) return;
-        turn++;
+        stop();
+        neighbors.clear();
         view.style.opacity = "";
         document.removeEventListener("keydown", onKey, true);
         window.removeEventListener("resize", onResize);
@@ -2888,6 +2931,7 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
             me.classList.remove("lb-source");
             if (lb.parentNode) lb.parentNode.removeChild(lb);
             root.classList.remove("lb-open");
+            lb.classList.remove("is-zoomed");
             view.style.opacity = "";
             lb.style.removeProperty("--drag");
         }
@@ -2898,39 +2942,102 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
         }
     }
 
+    // 灯箱打开后只预解码相邻两张，滑入时直接接管已解码的元素。
+    function preloadNeighbors() {
+        neighbors.forEach(function (_, i) {
+            if (Math.abs(i - index) !== 1) neighbors.delete(i);
+        });
+        [index - 1, index + 1].forEach(function (i) {
+            if (!imgs[i] || neighbors.has(i)) return;
+            var image = new Image();
+            image.className = "lb-img";
+            image.draggable = false;
+            image.alt = "";
+            image.src = imgs[i].currentSrc || imgs[i].src;
+            neighbors.set(i, image);
+            if (image.decode) image.decode().catch(function () {});
+        });
+    }
+    function translate(x, y) { return "translate(" + x + "px," + y + "px)"; }
+    function preview(d) {
+        var image = neighbors.get(index + d);
+        if (peer && peer.image !== image) clearPeer();
+        if (!image || !image.naturalWidth || !image.complete) return;
+        if (!peer) {
+            var size = fitted(image);
+            image.style.width = size.w + "px";
+            image.style.height = size.h + "px";
+            lb.insertBefore(image, bar);
+            peer = { image: image, x: (vw() - size.w) / 2, y: (vh() - size.h) / 2 };
+        }
+        // 两张图共用同一段位移，松手后沿用手指已经拖过的距离。
+        peer.shift = -d * vw() - (S === 1 ? X - home().x : 0);
+        image.style.transform = translate(peer.x - peer.shift, peer.y);
+        return peer;
+    }
     function go(d) {
+        if (sliding) { queued = d; return; }
         var j = index + d;
-        if (j < 0 || j >= imgs.length) { bounce(d); return; }
-        var my = ++turn;                    // 切换途中又切换 / 关闭：只认最后一次
-        var out = d > 0 ? -1 : 1;
-        var old = src;
-        old.classList.remove("lb-source");
-        // 旧图朝滑动方向退场，新图从另一侧弹入
-        animateTo(X + out * vw() * 0.35, Y, S, 160, "ease-in", function () {
-            if (my !== turn) return;
+        if (!imgs[j]) { bounce(d); return; }
+        var image = neighbors.get(j);
+        if (!image) return;
+        if (anim) stop();
+        sliding = true;
+        function ready() {
+            if (!sliding || neighbors.get(j) !== image) return;
+            var next = preview(d);
+            if (!next) {
+                neighbors.delete(j);
+                preloadNeighbors();
+                var h = home();
+                animateTo(h.x, h.y, 1, 300, SPRING);
+                return;
+            }
+            var old = view, shift = next.shift;
+            var from = image.style.transform;
+            var oldFrom = old.style.transform;
+            var origin = home();
+            var oldTo = translate(origin.x - d * vw(), origin.y) + " scale(1)";
+            src.classList.remove("lb-source");
+            neighbors.set(index, old);
             index = j;
             src = imgs[j];
             src.classList.add("lb-source");
-            view.style.opacity = "0";
-            view.src = src.currentSrc || src.getAttribute("src");
-            var ready = view.decode ? view.decode().catch(function () {}) : Promise.resolve();
-            ready.then(function () {
-                if (my !== turn) return;
-                fit(view.naturalWidth ? view : src);
-                updateBar();
-                var h = home();
-                X = h.x - out * vw() * 0.35; Y = h.y; S = 1;
-                apply();
-                view.style.opacity = "";
-                animateTo(h.x, h.y, 1, 520, SPRING);
-            });
-        });
+            view = image;
+            peer = { image: old };
+            fit(view);
+            X = next.x; Y = next.y; S = 1; apply();
+            lb.classList.remove("is-zoomed");
+            updateBar();
+            preloadNeighbors();
+            function finish() {
+                clearPeer();
+                anim = null;
+                sliding = false;
+                var pending = queued;
+                queued = 0;
+                if (pending) go(pending);
+            }
+            if (reduce) { finish(); return; }
+            var timing = {
+                duration: 220 + 180 * Math.min(1, Math.abs(shift) / vw()),
+                easing: Math.abs(shift) < vw() ? "cubic-bezier(.22,.68,.25,1)" : "cubic-bezier(.32,.04,.22,1)",
+                fill: "forwards"
+            };
+            old.animate([{ transform: oldFrom }, { transform: oldTo }], timing);
+            anim = view.animate([{ transform: from }, { transform: view.style.transform }], timing);
+            anim.onfinish = function () { this.cancel(); finish(); };
+        }
+        if (image.decode) image.decode().then(ready, ready);
+        else if (image.complete) ready();
+        else image.onload = image.onerror = ready;
     }
     function bounce(d) {
         var h = { x: X, y: Y, s: S };
         animateTo(X - d * 40, Y, S, 120, "ease-out", function () { animateTo(h.x, h.y, h.s, 420, SPRING); });
     }
     function zoomAt(mx, my, s2, dur) {
+        if (sliding || !lb.classList.contains("open")) return;
         s2 = Math.max(1, Math.min(5, s2));
         var x = mx - (mx - X) * s2 / S, y = my - (my - Y) * s2 / S;
         var c = clamped(x, y, s2);
@@ -2964,7 +3071,7 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
         function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; }
 
         lb.addEventListener("pointerdown", function (e) {
-            if (e.target.closest(".lb-btn")) return;
+            if (!lb.classList.contains("open") || e.target.closest(".lb-btn")) return;
             if (e.button !== 0 && e.pointerType === "mouse") return;
             lb.setPointerCapture(e.pointerId);
             pts[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -3007,6 +3114,7 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
             else if (mode === "swipe") {
                 var edge = (index === 0 && dx > 0) || (index === imgs.length - 1 && dx < 0);
                 X = start.X + (edge ? dx * .3 : dx); apply();
+                preview(dx < 0 ? 1 : -1);
             } else if (mode === "pull") {
                 var k = Math.min(1, Math.abs(dy) / 360);
                 Y = start.Y + dy; X = start.X + dx * .4; S = 1 - k * .18;
@@ -3034,9 +3142,21 @@ var CONTENT_IMG_SEL = ".post-content:not(.is-special) img, .page-content:not(.is
             var dx = e.clientX - (start ? start.x : e.clientX), dy = e.clientY - (start ? start.y : e.clientY);
             if (mode === "pan") { var c2 = clamped(X, Y, S); animateTo(c2.x, c2.y, S, 420, SPRING); }
             else if (mode === "swipe") {
-                if ((dx < -60 || vx < -.5) && index < imgs.length - 1) go(1);
-                else if ((dx > 60 || vx > .5) && index > 0) go(-1);
-                else { var h2 = home(); animateTo(h2.x, h2.y, 1, 420, SPRING); }
+                var d = dx < 0 ? 1 : -1;
+                if (e.type !== "pointercancel" && imgs[index + d] && (Math.abs(dx) > 60 || vx * d < -.5)) go(d);
+                else {
+                    var h2 = home(), neighbor = peer;
+                    peer = null;
+                    animateTo(h2.x, h2.y, 1, 360, SPRING, clearPeer);
+                    if (neighbor) {
+                        peer = neighbor;
+                        if (reduce) clearPeer();
+                        else neighbor.image.animate([
+                            { transform: neighbor.image.style.transform },
+                            { transform: translate(neighbor.x + d * vw(), neighbor.y) }
+                        ], { duration: 360, easing: SPRING, fill: "forwards" });
+                    }
+                }
             } else if (mode === "pull") {
                 if (Math.abs(dy) > 110) close();
                 else { lb.style.removeProperty("--drag"); var h3 = home(); animateTo(h3.x, h3.y, 1, 420, SPRING); }

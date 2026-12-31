@@ -19,6 +19,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - 预览压缩后的站点：`npm run build` 后 `npx hexo server -s`
 - 部署：先 `npm run build`，再 `npm run deploy`（hexo-deployer-git → Whatasiger.github.io main）；**不要只跑 `hexo generate` 就部署**（静态资源不会压缩）
 - 源码发布（Whatasiger/Whatasiger.XYZ main）与部署分开：`npm run source:preview` 离线列出待推内容；人工审核、手动提交且工作区干净后，经我授权才执行 `npm run source:publish -- --confirm --review <完整HEAD SHA>`（工具不 add / commit，遇敏感路径拒绝）
+- 一键发布：双击根目录 `一键发布.cmd`（即 `npm run release`，`tools/release.js`）依次生成、检查、提交并推送源码、部署；`npm run release -- --dry-run` 只生成和检查。它会 `git add -A` 提交**全部**改动，是给我自己双击用的，**不要替我运行**（演练除外），除非我明确要求
 - `npm run clean`
 - `npm run scores`（或双击 `tools/score-editor/评分编辑器.cmd`）：本机动画评分编辑器，自动打开浏览器、已在运行则只开页面（改分写回 `source/_data/动画评分表.md`）
 
@@ -27,7 +28,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - 旧界面 Origin（`/origin/`）已移除，`source/404.html` 把 `/origin/…` 旧链接转回根路径同一页
 
 ## 内容与数据
-- 文章：`source/_posts/`，只用 tag 不用分类（随笔/小说/评析/特殊）。front matter：title / abbrlink（数字短链）/ alias / tag / cover / description / hideIndex: true（不上首页）/ related: [abbrlink…]
+- 文章：`source/_posts/`，只用 tag 不用分类（随笔/小说/评析/特殊）。front matter：title / abbrlink（数字短链）/ alias / tag / cover / description / hideIndex: true（不上首页）/ related: [abbrlink…]。首页及分页的隐藏规则须同时改 `scripts/hide-from-index.js` 和 `_partial/footer.ejs` 的「最新文章」。
 - 地址一律带结尾斜杠（`pretty_urls` 两项为 false），站内链接写 `/about-me/`
 - 不进站点地图的页面写 `sitemap: false`
 - 图片统一 webp，放 `source/images/webp/`；外链图用 `tools/external_images_to_webp.py` 转换。正文 `<img>` 由 `scripts/lazy-images.js` 构建期加懒加载与宽高，不要再用 JS 换 src
@@ -121,7 +122,7 @@ Hexo 8 静态博客，中文内容（小说/随笔/日记/评析），部署到 
 - 续读（glint.js 末尾）：按「正文第几块 + 块内比例」记在 localStorage `whatasiger_read_progress`，`vtSettled` 后浮出 `.resume-bar`；读过的最远位置记在 `whatasiger_read_max`（目录打勾、「读到 x%」胶囊）
 - 脚注预览 `setupFootnotePeek`；图片灯箱在 glint.js 末尾（取代 kico 的 `ks.image`）；更新日志折叠在 glint.js 末尾
 - 正文 Markdown 外观见 glint.css 同名一节（变量 `--md-*`）：链接悬停下划线不接管带 class 的卡片链接、脚注标号与回跳、包图片的链接；表格用 `border-collapse: separate`，行线画在 td 上（kico 画在 tr 上的边框此时不生效）
-- 文末「继续阅读」（post.ejs，配色 `--near-*`）：Hexo 的 `next` 是较早、`prev` 是较新；相关阅读先取 `related`，再按标签补足到 3 篇
+- 文末「继续阅读」（post.ejs，配色 `--near-*`）：Hexo 的 `next` 是较早、`prev` 是较新，翻页双向跳过 `hideIndex: true`；相关阅读先取 `related`，再按标签补足到 3 篇
 - 字数显示：满一万写「x.x 万字」，不足一万取整到百（各处口径一致，数据来自 `page.length`）
 - Quote Box 折叠用 grid 行高 `min-content 1fr ↔ 0fr`，顶栏行必须 `min-content`
 

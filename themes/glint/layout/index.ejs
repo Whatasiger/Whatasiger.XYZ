@@ -38,12 +38,13 @@
             <%- partial("_partial/social") %>
         </section>
         <%- partial("_partial/archive-list") %>
-        <section class="page-navigator">
+        <nav class="page-navigator" aria-label="文章分页">
             <%- paginator({
-                prev_text: "«",
-                next_text: "»"
+                force_prev_next: true,
+                prev_text: "‹",
+                next_text: "›"
             }) %>
-        </section>
+        </nav>
     </div>
 </main>
 <%# 火狐不认 -webkit-user-drag：首页里的链接 / 图片直接设成不可拖动（Gizmo 叶片在下方另设） %>

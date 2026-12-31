@@ -34,6 +34,7 @@ npm install
 npm run server        # 本地预览：http://localhost:4000
 npm run build         # 完整生成并压缩到 public/
 npx hexo server -s    # 生成后以静态模式预览
+npm run release       # 一键发布：生成、检查、提交并推送源码、部署（或双击 一键发布.cmd）
 npm run clean         # 清理生成物与缓存
 ```
 

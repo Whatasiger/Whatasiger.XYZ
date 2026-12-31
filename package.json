@@ -8,6 +8,7 @@
     "deploy": "hexo deploy",
     "source:preview": "node tools/push-source.js",
     "source:publish": "node tools/push-source.js --publish",
+    "release": "node tools/release.js",
     "server": "hexo server",
     "scores": "node tools/score-editor/server.js"
   },

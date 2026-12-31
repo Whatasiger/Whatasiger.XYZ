@@ -522,7 +522,8 @@ body.post-page :is(.post-content, .page-content):not(.is-special):not(.is-laid-o
     -webkit-filter: brightness(60%);
 }
 
-/* 夜间模式下，图片库（ks-image）内的图片不做亮度处理，保持原貌 */
+/* 灯箱图片与正文保持相同亮度，只压暗背后的页面 */
+.dark-theme .lb-img,
 .dark-theme .ks-image img {
     filter: none;
     -webkit-filter: none;
@@ -2050,17 +2051,67 @@ html.vt-from-card::view-transition-new(root) { animation: post-vt-in .35s ease-o
 /* 文章列表分页导航 */
 /* - 换页 */
 .page-navigator {
-    cursor: default;
-    margin-top: 3em;                /* 分页导航与文章列表的间距 */
-    font-size: 1.25em;              /* 分页导航字号 */
+    isolation: isolate;
+    touch-action: pan-y;
+    cursor: grab;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 3.75rem auto 0;
+    padding: .25em;
+    border: 1px solid var(--glass-border);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--glass-bg) 74%, transparent);
+    box-shadow: inset 0 1px var(--glass-border), 0 5px 16px rgb(0 0 0 / 10%);
+    backdrop-filter: var(--glass-filter);
+    -webkit-backdrop-filter: var(--glass-filter);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
     text-align: center;
     font-weight: normal;
-    animation: fade-in-top .3s .7s both;
-    -webkit-animation: fade-in-top .3s .7s both;
+    animation: fade-in-top .3s .7s backwards;
 }
-
-/* 分页链接与当前页码的内边距 */
-.page-navigator a, .page-navigator span { padding: 0 .3em; }
+.page-navigator:not(:has(a)) { display: none; }  /* 只有一页时不留空底板 */
+.page-navigator :is(a, span) {
+    display: grid;
+    place-items: center;
+    min-width: 2.8em;
+    min-height: 2.35em;
+    border-radius: 99px;
+    color: inherit;
+}
+.page-navigator .extend { font-size: 1.35em; min-width: 1.65em; min-height: 0; line-height: 1; }
+.page-navigator span.extend { opacity: .28; }
+.page-navigator .current { position: relative; }
+.page-navigator .current::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--hd-accent) 22%, var(--glass-tile));
+    box-shadow: inset 0 1px var(--glass-border), 0 2px 6px rgb(0 0 0 / 10%);
+    transform: translateX(var(--drag-x, 0px));
+    transition: transform .38s var(--ease-spring);
+}
+.page-navigator:not(.is-dragging) .current, .page-navigator .is-drag-target {
+    color: var(--hd-accent);
+    font-weight: 600;
+}
+.page-navigator.is-dragging, .page-navigator.is-dragging a { cursor: grabbing; }
+.page-navigator.is-dragging .current::before {
+    transform: translateX(var(--drag-x)) scale(1.08, 1.04);
+    transition-duration: .08s;
+}
+@media (hover: hover) {
+    .page-navigator:not(.is-dragging) a:hover { color: var(--hd-accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-navigator .current::before { transition: none; }
+}
 
 /* =========================================
    4 - 文章与页面
@@ -2302,6 +2353,45 @@ article img {
     border-radius: .25em;
     border-radius: var(--radius);   /* 图片圆角，跟随全局圆角变量 */
     height: auto;                   /* 构建期写了 width / height（scripts/lazy-images.js）：按比例缩放，下载前即占好位置 */
+}
+
+/* 独立配图按正文宽度和可用屏高等比缩小，窄栏保留横图的可读性 */
+@media screen {
+    :is(.post-content, .page-content) > p > img:only-child,
+    :is(.post-content, .page-content) > p > a:only-child > img:only-child {
+        display: block;
+        margin-inline: 0 auto;
+        --image-limit: 56svh;
+        width: auto;
+        /* 已知原图尺寸时，下载前也按高度上限反算宽度，避免懒加载时正文跳动 */
+        width: min(attr(width px), var(--image-limit) * attr(width type(<number>)) / attr(height type(<number>)));
+        max-width: min(100%, max(32rem, 82%));
+        max-height: 56vh;
+        max-height: var(--image-limit);
+    }
+}
+
+/* 独立图片地址末尾加 #wrap，让后续正文沿图右侧排版 */
+@media screen and (min-width: 600px) {
+    :is(.post-content, .page-content):has(> p > img[src$="#wrap"]:only-child) {
+        container-type: inline-size;
+        display: flow-root;                    /* 文末图片不越过正文进入标签区 */
+    }
+    @container (min-width: 30rem) {
+        body.post-page :is(.post-content, .page-content) > p:has(> img[src$="#wrap"]:only-child) {
+            float: left;
+            content-visibility: visible;
+            max-width: 40%;
+            margin: 0 1.25em .65em 0;
+        }
+        /* 分段渲染会隔断浮动，环绕段落须在首帧就按行排版 */
+        body.post-page :is(.post-content, .page-content) > p:has(> img[src$="#wrap"]:only-child) ~ p {
+            content-visibility: visible;
+        }
+        :is(.post-content, .page-content) > p:has(> img[src$="#wrap"]:only-child) ~ :is(:not(p), p:has(img)) {
+            clear: left;
+        }
+    }
 }
 
 /* 文章正文与页面正文：淡入动画 */
@@ -3926,6 +4016,10 @@ glint-slider:is(.is-active, :hover, :has(input:focus-visible)) gs-val { opacity:
     .home-hero {
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
+    }
+    .page-navigator {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
     }
     footer {
         backdrop-filter: blur(8px);

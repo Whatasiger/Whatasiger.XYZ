@@ -4,6 +4,12 @@ date: 2026-02-20 16:21:28
 comments: true
 ---
 
+> “I say it's an honour to be different.”——[「17」](https://music.163.com/song?id=642723)
+
+或许我有时是 Whatasiger，偶尔会是 limbo. ，也可能是 オキノあおい。
+
+---
+
 ## 🎓 **教育经历**
 
 | 学校                 | 时间              |

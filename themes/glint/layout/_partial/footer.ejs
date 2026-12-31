@@ -6,7 +6,7 @@
             <div class="footer-grid">
                 <div class="footer-card">
                     <h3 class="footer-card-title title-recent">最新文章<span class="footer-card-sub">Recent</span></h3>
-                    <%- list_posts() %>
+                    <%- list_posts(is_home() ? site.posts.filter(post => !post.hideIndex) : site.posts) %>
                 </div>
                 <div class="footer-card">
                     <h3 class="footer-card-title title-date">时光机<span class="footer-card-sub">Archive</span></h3>

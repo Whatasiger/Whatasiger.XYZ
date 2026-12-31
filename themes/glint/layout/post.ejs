@@ -57,6 +57,8 @@
             };
         }
         var older = page.next, newer = page.prev;
+        while (older && older.hideIndex) older = older.next;
+        while (newer && newer.hideIndex) newer = newer.prev;
         var taken = [page._id, older && older._id, newer && newer._id];
         var related = [];
         var relIds = [].concat(page.related || []).map(String);
