@@ -268,9 +268,42 @@ var Glint = function (config) {
             });
         }
 
+        // 第二张背景靠近切换点才解码，复用背景烘焙，滚动时只在越过阈值时改类名。
+        var story = document.querySelector(".story-bg");
+        var storyKey = "", storyUrl = "", started = false;
+        function prepareStory(blur) {
+            var key = blur + ":" + window.innerWidth;
+            if (storyKey === key) return;
+            storyKey = key;
+            loadImage(story.dataset.src, function (img) {
+                if (key !== storyKey) return;
+                if (!img) { storyKey = ""; return; }
+                if (!blur) { show(img, ""); return; }
+                blurBlob(img, blur, function (blob) {
+                    if (!blob || key !== storyKey) return;
+                    var url = URL.createObjectURL(blob);
+                    loadImage(url, function (result) { show(result, url); });
+                }, true);
+            });
+            function show(img, url) {
+                if (!img || key !== storyKey) {
+                    if (url) URL.revokeObjectURL(url);
+                    return;
+                }
+                img.alt = "";
+                story.replaceChildren(img);
+                body.classList.add("story-ready");
+                if (storyUrl) URL.revokeObjectURL(storyUrl);
+                storyUrl = url;
+                // 续读直接落在后半篇时也从原封面淡入。
+                img.getBoundingClientRect();
+                updateStory();
+            }
+        }
         function bake() {
             var my = ++seq;
             var blur = parseFloat(getComputedStyle(body).getPropertyValue("--bg-blur")) || 0;
+            if (started) prepareStory(blur);
             // 已烘焙时要从原图重新烤，不能拿烤过的图再模糊一遍
             var raw;
             if (rawInline === null) {
@@ -437,6 +470,25 @@ var Glint = function (config) {
             if (window.innerWidth === lastWidth) return; // 只理会宽度变化（地址栏伸缩只改高度）
             lastWidth = window.innerWidth;
             schedule(300);
+        });
+
+        var storyArticle = story && document.querySelector(".post-content");
+        function updateStory() {
+            var rect = storyArticle.getBoundingClientRect();
+            if (!rect.height) return;
+            var progress = (window.innerHeight * 0.3 - rect.top) / rect.height; // 与续读的阅读线一致
+            if (!started && progress >= 0.5) {
+                started = true;
+                prepareStory(parseFloat(getComputedStyle(body).getPropertyValue("--bg-blur")) || 0);
+            }
+            if (story.firstChild) story.classList.toggle("is-late", progress >= 0.6);
+        }
+        if (storyArticle) (window.vtSettled || Promise.resolve()).then(function () {
+            onScrollFrame(updateStory);
+            window.addEventListener("pageshow", updateStory);
+            window.addEventListener("resize", updateStory);
+            if (window.ResizeObserver) new ResizeObserver(updateStory).observe(storyArticle);
+            updateStory();
         });
 
         return { schedule: schedule, unbake: unbake, prebake: prebake };

@@ -121,7 +121,7 @@ body { overflow-x: clip; }
 html { scrollbar-gutter: stable; }
 
 /* 全局背景图伪元素，固定铺满全屏、模糊处理，不影响页面交互 */
-body:before {
+body:before, .story-bg {
     content: '';
     top: 0;
     left: 0;
@@ -140,7 +140,24 @@ body:before {
 /* 高度不随手机地址栏 / 工具栏伸缩：按大视口铺（手机端再由 header.ejs 开头的脚本锁成只增不减的 --bg-lock-h），
    否则 cover 的缩放跟着视口高度变，整张图上下跳；water-ripple.js 按这层的实际高度合成静水 */
 @supports (height: 100lvh) {
-    body:before { bottom: auto; height: var(--bg-lock-h, 100lvh); }
+    body:before, .story-bg { bottom: auto; height: var(--bg-lock-h, 100lvh); }
+}
+
+/* 两张图共用一层阅读透明度，交叉淡化时亮度保持稳定 */
+.story-bg { display: none; transition: none; filter: none; pointer-events: none; }
+body.story-ready:before { display: none; }
+body.story-ready .story-bg { display: block; }
+.story-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s ease-in-out;
+}
+.story-bg.is-late img { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .story-bg img { transition: none; }
 }
 
 /* 亮色模式下，背景图透明度额外放大 1.5 倍 */
@@ -154,12 +171,12 @@ body.dark-theme:before {
 }
 
 /* 背景图淡出状态：透明度降低至基值的 20%，用于页面切换时的过渡效果 */
-body.bg-faded:before {
+body.bg-faded:before, body.bg-faded .story-bg {
     opacity: calc(var(--bg-opacity) * 0.2) !important;
 }
 /* 桌面端阅读页有玻璃底板托着正文，背景不必压得那么暗（手机端没有底板，保持上面的值） */
 @media (min-width: 600px) {
-    body.bg-faded:before { opacity: calc(var(--bg-opacity) * 0.5) !important; }
+    body.bg-faded:before, body.bg-faded .story-bg { opacity: calc(var(--bg-opacity) * 0.5) !important; }
 }
 
 /* 切换首页背景（glint.js setupBgSwitch）：新图解码好后先淡出，换上再淡入 */
@@ -3979,7 +3996,7 @@ glint-slider:is(.is-active, :hover, :has(input:focus-visible)) gs-val { opacity:
 @media print {
     html, body { background: #fff !important; }
     body { color: #000; }
-    body:before, #water-ripple-canvas, .vt-cover,
+    body:before, .story-bg, #water-ripple-canvas, .vt-cover,
     header, .head-menu, .settings-panel, .head-search,
     .article-list, .toc-mini, .buttons, .resume-bar,
     .todo-drawer, .todo-toggle, .bg-dock, .bg-picker, .gizmo-leaf,
@@ -7737,14 +7754,15 @@ body.bg-baked:not(.dark-theme):before,
 html.bg-prebaked body:not(.dark-theme):before { filter: saturate(1.25) brightness(1.07); } /* 模糊已烤进图片 */
 
 /* 白天模式阅读页（背景淡化时）：进一步提亮封面色，只留一层淡淡的色调，避免深色封面把页面染灰 */
-body.bg-faded:not(.dark-theme):before {
+body.bg-faded:not(.dark-theme):before, body.bg-faded:not(.dark-theme) .story-bg {
     opacity: calc(var(--bg-opacity) * 0.14) !important; /* 白天阅读页背景图透明度，比夜间更淡 */
     filter: blur(var(--bg-blur)) saturate(1.5) brightness(1.5);
 }
 body.bg-baked.bg-faded:not(.dark-theme):before,
+body.bg-faded:not(.dark-theme) .story-bg,
 html.bg-prebaked body.bg-faded:not(.dark-theme):before { filter: saturate(1.5) brightness(1.5); }
 @media (min-width: 600px) {
-    body.bg-faded:not(.dark-theme):before { opacity: calc(var(--bg-opacity) * 0.35) !important; } /* 桌面端有玻璃底板，同第 1 节夜间那条 */
+    body.bg-faded:not(.dark-theme):before, body.bg-faded:not(.dark-theme) .story-bg { opacity: calc(var(--bg-opacity) * 0.35) !important; } /* 桌面端有玻璃底板，同第 1 节夜间那条 */
 }
 
 /* 白天模式 body 滚动条轨道 */

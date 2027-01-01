@@ -1,6 +1,9 @@
 <%# 一镜到底：从首页卡片进来时，卡片快照放大到这层全屏空层的位置（平时 display: none；见 _partial/post-vt.ejs）
    封面背景本身由 head.ejs 直接写进 --page-bg-image %>
 <div class="vt-cover" aria-hidden="true"></div>
+<% if (page.readingBackground) { %>
+<div class="story-bg" data-src="<%= page.readingBackground %>" aria-hidden="true"></div>
+<% } %>
 <main>
     <div class="wrap min">
         <%# 正文一块玻璃（标题 / 正文 / 标签），评论另一块，中间留空 %>
